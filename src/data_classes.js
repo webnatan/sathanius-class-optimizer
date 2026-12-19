@@ -8,12 +8,18 @@
 
    `styles` (weapon focus) lets weapon users build on Strength or Dexterity.
    The first style listed is the default. A subclass's `styles` replace the
-   class's. Order applied: class weights, then subclass, then style. */
+   class's. Order applied: class weights, then subclass, then style.
+
+   `source` names the book for classes and subclasses outside the 2024
+   Player's Handbook. */
 
 export const STYLE_NOTES = {
   Strength: "Heavy weapons and armor; Strength drives attacks and damage.",
   Dexterity: "Finesse or ranged weapons in lighter armor; Dexterity drives attacks and AC.",
 };
+
+/* Source for subclasses from Forgotten Realms: Heroes of Faerûn. */
+const HEROES_OF_FAERUN = "Forgotten Realms: Heroes of Faerûn";
 
 export const CLASS_DATA = [
   {
@@ -57,6 +63,7 @@ export const CLASS_DATA = [
       },
       { name: "College of Glamour" },
       { name: "College of Lore" },
+      { name: "College of the Moon", source: HEROES_OF_FAERUN },
       {
         name: "College of Valor",
         weights: { DEX: 3, CON: 3 },
@@ -72,6 +79,7 @@ export const CLASS_DATA = [
     name: "Cleric",
     weights: { STR: 1, DEX: 1, CON: 3, INT: 0, WIS: 5, CHA: 2 },
     subclasses: [
+      { name: "Knowledge Domain", source: HEROES_OF_FAERUN },
       { name: "Life Domain" },
       { name: "Light Domain" },
       {
@@ -112,6 +120,12 @@ export const CLASS_DATA = [
       Dexterity: { STR: 0, DEX: 5 },
     },
     subclasses: [
+      {
+        name: "Banneret",
+        source: HEROES_OF_FAERUN,
+        weights: { CHA: 2 },
+        note: "Rallies allies: Charisma sets how many allies its features reach.",
+      },
       { name: "Battle Master" },
       { name: "Champion" },
       {
@@ -147,6 +161,15 @@ export const CLASS_DATA = [
       { name: "Oath of Devotion" },
       { name: "Oath of Glory" },
       { name: "Oath of the Ancients" },
+      {
+        name: "Oath of the Noble Genies",
+        source: HEROES_OF_FAERUN,
+        styles: {
+          Dexterity: { STR: 0, DEX: 4 },
+          Strength: { STR: 4, DEX: 2 },
+        },
+        note: "Without armor, AC is 10 + Dexterity + Charisma: Dexterity matters more.",
+      },
       { name: "Oath of Vengeance" },
     ],
   },
@@ -174,6 +197,12 @@ export const CLASS_DATA = [
         note: "Ambush features scale with Wisdom.",
       },
       { name: "Hunter" },
+      {
+        name: "Winter Walker",
+        source: HEROES_OF_FAERUN,
+        weights: { WIS: 5 },
+        note: "Healing and stunning features scale with Wisdom.",
+      },
     ],
   },
   {
@@ -186,6 +215,12 @@ export const CLASS_DATA = [
         note: "Casts wizard spells: Intelligence becomes important.",
       },
       { name: "Assassin" },
+      {
+        name: "Scion of the Three",
+        source: HEROES_OF_FAERUN,
+        weights: { INT: 3 },
+        note: "Bloodthirst uses, aura damage and its cantrip use Intelligence.",
+      },
       { name: "Soulknife" },
       { name: "Thief" },
     ],
@@ -197,6 +232,7 @@ export const CLASS_DATA = [
       { name: "Aberrant Sorcery" },
       { name: "Clockwork Sorcery" },
       { name: "Draconic Sorcery" },
+      { name: "Spellfire Sorcery", source: HEROES_OF_FAERUN },
       { name: "Wild Magic Sorcery" },
     ],
   },
@@ -215,6 +251,12 @@ export const CLASS_DATA = [
     weights: { STR: 0, DEX: 2, CON: 3, INT: 6, WIS: 1, CHA: 0 },
     subclasses: [
       { name: "Abjurer" },
+      {
+        name: "Bladesinger",
+        source: HEROES_OF_FAERUN,
+        weights: { CON: 4 },
+        note: "Bladesong uses Intelligence for weapon attacks and AC; melee range makes Constitution matter more.",
+      },
       { name: "Diviner" },
       { name: "Evoker" },
       { name: "Illusionist" },

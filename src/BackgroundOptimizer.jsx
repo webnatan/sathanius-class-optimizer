@@ -274,6 +274,18 @@ export default function BackgroundOptimizer() {
     const sub = cls.subclasses.find((x) => x.name === chosen);
     const options = availableStyles(className, chosen);
     const style = resolveStyle(className, chosen, styles[className]);
+    // Subclasses grouped by book; a class from one book shows a plain list.
+    const subGroups = cls.subclasses.reduce((groups, x) => {
+      if (!cls.source) groups[CORE_BOOK] ||= []; // Player's Handbook first
+      const book = x.source || cls.source || CORE_BOOK;
+      (groups[book] ||= []).push(x.name);
+      return groups;
+    }, {});
+    const subOption = (name) => (
+      <option key={name} value={name}>
+        {name}
+      </option>
+    );
     return (
       <div className="px-3 pb-3 space-y-3">
         {cls.source && (
@@ -292,16 +304,21 @@ export default function BackgroundOptimizer() {
             className={`mt-1 w-full p-2 text-sm ${fieldCls}`}
           >
             <option value="">— None —</option>
-            {cls.subclasses.map((x) => (
-              <option key={x.name} value={x.name}>
-                {x.name}
-              </option>
-            ))}
+            {Object.keys(subGroups).length > 1
+              ? Object.entries(subGroups).map(([book, names]) => (
+                  <optgroup key={book} label={book}>
+                    {names.map(subOption)}
+                  </optgroup>
+                ))
+              : cls.subclasses.map((x) => subOption(x.name))}
           </select>
           {sub && (
             <p className="mt-2 text-xs text-muted">
               {sub.note || `Same ability priorities as the ${className}.`}
             </p>
+          )}
+          {sub?.source && (
+            <p className="mt-1 text-xs italic text-muted">From {sub.source}</p>
           )}
         </div>
 

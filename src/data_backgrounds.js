@@ -446,5 +446,257 @@ export const BACKGROUNDS = {
     "feat": "Alert",
     "description": "Investigator who solves mysteries.",
     "source": "Eberron: Forge of the Artificer"
+  },
+  "Chondathan Freebooter": {
+    "abilities": [
+      "DEX",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "Athletics",
+      "Sleight of Hand"
+    ],
+    "feat": "Skilled",
+    "description": "Sailor and raider of the Sea of Fallen Stars.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Dead Magic Dweller": {
+    "abilities": [
+      "CON",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "Medicine",
+      "Survival"
+    ],
+    "feat": "Healer",
+    "description": "Raised where magic does not work.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Dragon Cultist": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Deception",
+      "Stealth"
+    ],
+    "feat": "Cult of the Dragon Initiate",
+    "description": "Former servant of the Cult of the Dragon.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Emerald Enclave Caretaker": {
+    "abilities": [
+      "CON",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Nature",
+      "Survival"
+    ],
+    "feat": "Emerald Enclave Fledgling",
+    "description": "Guardian of the natural world.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Flaming Fist Mercenary": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "STR"
+    ],
+    "skills": [
+      "Intimidation",
+      "Perception"
+    ],
+    "feat": "Tough",
+    "description": "Sellsword of Baldur's Gate.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Genie Touched": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Perception",
+      "Persuasion"
+    ],
+    "feat": "Magic Initiate (Wizard)",
+    "description": "Marked by a genie's magic.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Harper": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Performance",
+      "Sleight of Hand"
+    ],
+    "feat": "Harper Agent",
+    "description": "Secret agent working against tyranny.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Ice Fisher": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "STR"
+    ],
+    "skills": [
+      "Animal Handling",
+      "Athletics"
+    ],
+    "feat": "Alert",
+    "description": "Hardy fisher of the frozen north.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Knight of the Gauntlet": {
+    "abilities": [
+      "INT",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "Athletics",
+      "Medicine"
+    ],
+    "feat": "Tyro of the Gauntlet",
+    "description": "Holy warrior sworn to fight evil.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Lords' Alliance Vassal": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "STR"
+    ],
+    "skills": [
+      "Insight",
+      "Persuasion"
+    ],
+    "feat": "Lords' Alliance Agent",
+    "description": "Servant of the allied cities' rulers.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Moonwell Pilgrim": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "WIS"
+    ],
+    "skills": [
+      "Nature",
+      "Performance"
+    ],
+    "feat": "Magic Initiate (Druid)",
+    "description": "Traveler to sacred moonwells.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Mulhorandi Tomb Raider": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Investigation",
+      "Religion"
+    ],
+    "feat": "Lucky",
+    "description": "Explorer of Mulhorand's ancient tombs.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Mythalkeeper": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Arcana",
+      "History"
+    ],
+    "feat": "Crafter",
+    "description": "Tender of ancient elven mythals.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Purple Dragon Squire": {
+    "abilities": [
+      "CHA",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "Animal Handling",
+      "Insight"
+    ],
+    "feat": "Purple Dragon Rook",
+    "description": "Trainee knight of Cormyr.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Rashemi Wanderer": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "STR"
+    ],
+    "skills": [
+      "Intimidation",
+      "Perception"
+    ],
+    "feat": "Tough",
+    "description": "Warrior from the land of Rashemen.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Shadowmasters Exile": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Acrobatics",
+      "Stealth"
+    ],
+    "feat": "Savage Attacker",
+    "description": "Exile from Telflamm's thieves' guild.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Spellfire Initiate": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "INT"
+    ],
+    "skills": [
+      "Arcana",
+      "Perception"
+    ],
+    "feat": "Spellfire Spark",
+    "description": "Wielder of raw spellfire.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Zhentarim Mercenary": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "STR"
+    ],
+    "skills": [
+      "Intimidation",
+      "Perception"
+    ],
+    "feat": "Zhentarim Ruffian",
+    "description": "Muscle for the Black Network.",
+    "source": "Forgotten Realms: Heroes of Faerûn"
   }
 };
