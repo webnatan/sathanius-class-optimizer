@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import FanContentNotice from "../components/FanContentNotice.jsx";
@@ -81,35 +82,31 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* --- FEATURES: Modern alternating layout --- */}
+        {/* --- FEATURES: two-column grid, all aligned the same way --- */}
         <section className="relative border-t border-white/5 bg-[#100d14]/60">
-          <div className="mx-auto max-w-6xl px-6 sm:px-8 md:px-10 lg:px-12 py-16">
+          <div className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
             <Feature
               title="Class Resonance Analysis"
               body="Your strengths, inclinations, and combat temperament are mapped to archetypes to reveal where your spirit aligns."
-              Icon={ResonanceIcon}
-              align="left"
+              Icon={AbilityChartIcon}
             />
 
             <Feature
               title="Ability Score Tools"
               body="Roll the bones, choose the standard array, or weave destiny through precise point buy — all within one calm interface."
-              Icon={DiceIcon}
-              align="right"
+              Icon={D20Icon}
             />
 
             <Feature
               title="Build Suggestions"
               body="Early-level guidance with feats, styles, and background synergies — offered as gentle counsel, never command."
-              Icon={QuillIcon}
-              align="left"
+              Icon={BookIcon}
             />
 
             <Feature
               title="Built for D&D 2024 (5.5e)"
               body="Follows the 2024 rules and SRD 5.2 — backgrounds, ability bonuses, all twelve classes and the Artificer. Free for seekers, safe for creators."
-              Icon={SealIcon}
-              align="right"
+              Icon={ShieldCheckIcon}
             />
           </div>
         </section>
@@ -200,57 +197,130 @@ function StepBody({ children }) {
   return <p className="ml-9 mt-2 text-base text-[#E9DFCE]/85">{children}</p>;
 }
 
-function Feature({ title, body, Icon, align = "left" }) {
-  const isLeft = align === "left";
+function Feature({ title, body, Icon }) {
+  // `active` is true while the icon is hovered; `plays` counts hovers, so
+  // one-shot animations (the roll, the page turn) run again on every hover.
+  const [active, setActive] = useState(false);
+  const [plays, setPlays] = useState(0);
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-14 items-center py-10 ${isLeft ? "" : "md:[&>*:first-child]:order-2"}`}>
-      <div className="relative">
-        <div className="absolute -left-4 -top-4 h-10 w-10 rounded-full bg-[#D4B483]/10 blur-xl" aria-hidden />
-        <Icon className="h-10 w-10 text-[#D4B483] opacity-80" />
-        <h3 className="mt-4 font-['Cormorant_Garamond',serif] text-2xl text-[#F7F1E8]">{title}</h3>
-        <p className="mt-2 text-[#E9DFCE]/85 font-['Inter',system-ui,sans-serif]">{body}</p>
+    <div className="flex items-start gap-5">
+      <div
+        onMouseEnter={() => { setActive(true); setPlays((n) => n + 1); }}
+        onMouseLeave={() => setActive(false)}
+        className="shrink-0 grid h-14 w-14 place-items-center rounded-full border border-[#D4B483]/30 bg-[#D4B483]/5 shadow-[0_0_24px_rgba(212,180,131,0.08)] transition-colors duration-300 hover:border-[#D4B483]/60"
+      >
+        <Icon className="h-8 w-8 text-[#D4B483]" active={active} plays={plays} />
       </div>
-      <div className="min-h-[120px] md:min-h-[160px] rounded-2xl border border-white/5 bg-black/10 backdrop-blur-[1px] p-6">
-        <div className="h-full w-full rounded-xl border border-white/5 bg-gradient-to-br from-white/5 to-transparent" />
+      <div>
+        <h3 className="font-['Cormorant_Garamond',serif] text-2xl text-[#F7F1E8]">{title}</h3>
+        <p className="mt-2 text-[#E9DFCE]/85 font-['Inter',system-ui,sans-serif]">{body}</p>
       </div>
     </div>
   );
 }
 
 /* ----------------- Icons (line art) ----------------- */
-function ResonanceIcon({ className = "" }) {
+// Each icon takes `active` (hovered now) and `plays` (number of hovers so far).
+
+// Six bars, one per ability score: a character's strengths measured against the classes.
+// On hover the bars rise and fall as if being adjusted, then settle back.
+const ABILITY_BARS = [
+  { x: 5, top: 12, moves: [9, 14, 11] },
+  { x: 8, top: 8, moves: [12, 6, 10] },
+  { x: 11, top: 14, moves: [7, 11, 15] },
+  { x: 14, top: 5, moves: [10, 7, 4] },
+  { x: 17, top: 10, moves: [6, 13, 8] },
+  { x: 20, top: 13, moves: [15, 9, 12] },
+];
+function AbilityChartIcon({ className = "", active = false }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" className={className}>
-      <circle cx="12" cy="12" r="7" opacity=".9" />
-      <path d="M12 5v14M5 12h14" opacity=".7" />
-      <circle cx="12" cy="12" r="3.5" opacity=".6" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" className={className}>
+      <path d="M3 20.5h18" opacity=".6" />
+      {ABILITY_BARS.map((b, i) => (
+        <motion.line
+          key={b.x}
+          x1={b.x}
+          x2={b.x}
+          y2={18}
+          strokeWidth="1.8"
+          initial={false}
+          animate={{ y1: active ? [b.top, ...b.moves, b.top] : b.top }}
+          transition={{ duration: 1.2, ease: "easeInOut", delay: active ? i * 0.04 : 0 }}
+        />
+      ))}
     </svg>
   );
 }
-function DiceIcon({ className = "" }) {
+
+// d20, for rolling and choosing ability scores. Each hover rolls it one full turn.
+function D20Icon({ className = "", plays = 0 }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" className={className}>
-      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
-      <circle cx="12" cy="8" r=".8" />
-      <circle cx="8.5" cy="10.5" r=".8" />
-      <circle cx="15.5" cy="10.5" r=".8" />
-      <circle cx="12" cy="14" r=".8" />
+    <motion.svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinejoin="round"
+      className={className}
+      initial={false}
+      animate={{ rotate: plays * 360 }}
+      transition={{ duration: 0.8, ease: [0.2, 0.8, 0.3, 1] }}
+    >
+      <path d="M12 2.5l8.2 4.75v9.5L12 21.5l-8.2-4.75v-9.5L12 2.5z" />
+      <path d="M12 7.5l4.5 8h-9l4.5-8z" />
+      <path d="M12 2.5v5M3.8 7.25L12 7.5l8.2-.25M3.8 7.25l3.7 8.25M20.2 7.25l-3.7 8.25M3.8 16.75l3.7-1.25M20.2 16.75l-3.7-1.25M12 21.5l-4.5-6M12 21.5l4.5-6" opacity=".6" />
+    </motion.svg>
+  );
+}
+
+// Open book: build guidance. Each hover turns a page from right to left.
+function BookIcon({ className = "", plays = 0 }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" className={className}>
+      <path d="M12 6.5C9.8 5 6.8 4.5 3.5 5v13c3.3-.5 6.3 0 8.5 1.5 2.2-1.5 5.2-2 8.5-1.5V5c-3.3-.5-6.3 0-8.5 1.5z" />
+      <path d="M12 6.5v13" />
+      <path d="M6 8.5c1.6-.2 3 0 4 .6M6 11.5c1.6-.2 3 0 4 .6M14 9.1c1-.6 2.4-.8 4-.6M14 12.1c1-.6 2.4-.8 4-.6" opacity=".55" />
+      {plays > 0 && (
+        // The turning page: a copy of the right page that flips around the spine
+        // (its left edge, hence originX 0). Remounted on each hover via `key`.
+        <motion.path
+          key={plays}
+          d="M12 6.5c2.2-1.5 5.2-2 8.5-1.5v13c-3.3-.5-6.3 0-8.5 1.5z"
+          fill="#1b1520"
+          style={{ originX: 0, originY: 0.5 }}
+          initial={{ scaleX: 1, opacity: 0 }}
+          animate={{ scaleX: -1, opacity: [0, 1, 1, 0] }}
+          transition={{ duration: 0.9, ease: "easeInOut", opacity: { duration: 0.9, times: [0, 0.1, 0.8, 1] } }}
+        />
+      )}
     </svg>
   );
 }
-function QuillIcon({ className = "" }) {
+
+// Shield with a check: compatible with the 2024 rules.
+// While hovered, faint copies of its outline pulse outward like an aura.
+const SHIELD_PATH = "M12 3l7 3v5.5c0 4.5-3 8-7 9.5-4-1.5-7-5-7-9.5V6l7-3z";
+function ShieldCheckIcon({ className = "", active = false }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" className={className}>
-      <path d="M4 20c9 0 12-6 12-15 2 1 3 3 3 5-1 7-6 10-15 10z" />
-      <path d="M7 19c.5-2 2-4 4-5" opacity=".7" />
-    </svg>
-  );
-}
-function SealIcon({ className = "" }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" className={className}>
-      <circle cx="12" cy="12" r="7" />
-      <path d="M8 12h8M12 8v8" opacity=".7" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round" strokeLinecap="round" overflow="visible" className={className}>
+      {active && [0, 0.8].map((delay) => (
+        <motion.path
+          key={delay}
+          d={SHIELD_PATH}
+          strokeWidth="1"
+          initial={{ scale: 1, opacity: 0 }}
+          animate={{ scale: 1.45, opacity: [0, 0.45, 0] }}
+          transition={{ duration: 1.6, ease: "easeOut", repeat: Infinity, delay }}
+        />
+      ))}
+      <motion.path
+        d={SHIELD_PATH}
+        fill="currentColor"
+        initial={false}
+        animate={{ fillOpacity: active ? 0.12 : 0 }}
+        transition={{ duration: 0.4 }}
+      />
+      <path d="M8.5 12l2.5 2.5 4.5-5" />
     </svg>
   );
 }
