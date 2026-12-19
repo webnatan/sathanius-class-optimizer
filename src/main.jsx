@@ -54,7 +54,7 @@ function AnimatedRoutes() {
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     {/* Set your subpath here (e.g., GitHub Pages repo name) */}
-    <BrowserRouter basename="/dnd-class-optimizer">
+    <BrowserRouter basename="/sathanius-class-optimizer">
       {/* Honors the OS "reduce motion" setting: fades only, no movement. */}
       <MotionConfig reducedMotion="user">
         <AnimatedRoutes />

@@ -53,7 +53,7 @@ export default function LegalPage() {
         <section className="space-y-2">
           <h2 className="font-display text-xl text-accent">Fan content</h2>
           <p>
-            D&amp;D Class Optimizer is unofficial Fan Content permitted under the{" "}
+            Sathanius' Class Optimizer is unofficial Fan Content permitted under the{" "}
             <a
               href={POLICY_URL}
               target="_blank"

@@ -387,7 +387,7 @@ export default function BackgroundOptimizer() {
               ← Back
             </Link>
             <h1 className="mt-1 font-display text-3xl sm:text-4xl font-semibold text-ink-strong">
-              D&amp;D Class Optimizer
+              Sathanius' Class Optimizer
             </h1>
             <div className="mt-2 h-px w-24 bg-gradient-to-r from-accent to-transparent" />
             <p className="text-sm mt-3 mb-4 text-muted">

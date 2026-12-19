@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import FanContentNotice from "../components/FanContentNotice.jsx";
 
-// Landing page for "D&D Class Optimizer"
+// Landing page for "Sathanius' Class Optimizer"
 // Style: Arcane Library (warm candlelit ambience), left-aligned, mystical + modern
 // Tech: React + TailwindCSS + Framer Motion + React Router (Link)
 // Usage: place in src/pages/LandingPage.jsx and route it at "/".
@@ -52,7 +52,7 @@ export default function LandingPage() {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="font-[500] tracking-[0.01em] text-3xl sm:text-5xl leading-tight text-[#F7F1E8] font-['Cormorant_Garamond',serif]"
             >
-              D&amp;D Class Optimizer
+              Sathanius' Class Optimizer
             </motion.h1>
 
             <motion.p
