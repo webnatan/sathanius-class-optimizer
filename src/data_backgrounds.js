@@ -1,3 +1,5 @@
+/* Backgrounds come from the 2024 Player's Handbook unless they have a
+   `source` (other 2024-compatible books). Descriptions are short summaries. */
 export const BACKGROUNDS = {
   "Acolyte": {
     "abilities": [
@@ -206,5 +208,243 @@ export const BACKGROUNDS = {
     ],
     "feat": "Lucky",
     "description": "Traveler and jack-of-all-trades."
+  },
+  "Aberrant Heir": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "STR"
+    ],
+    "skills": [
+      "History",
+      "Intimidation"
+    ],
+    "feat": "Aberrant Dragonmark",
+    "description": "Bears a dragonmark outside the great houses.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "Archaeologist": {
+    "abilities": [
+      "DEX",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "History",
+      "Survival"
+    ],
+    "feat": "Skilled",
+    "description": "Explorer of ruins and lost civilizations.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Agent": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "STR"
+    ],
+    "skills": [
+      "Investigation",
+      "Persuasion"
+    ],
+    "feat": "Lucky",
+    "description": "Operative working for a dragonmarked house.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Cannith Heir": {
+    "abilities": [
+      "DEX",
+      "INT",
+      "STR"
+    ],
+    "skills": [
+      "Investigation",
+      "Sleight of Hand"
+    ],
+    "feat": "Mark of Making",
+    "description": "Mark of Making; artificers and industrialists.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Deneith Heir": {
+    "abilities": [
+      "CON",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Perception"
+    ],
+    "feat": "Mark of Sentinel",
+    "description": "Mark of Sentinel; bodyguards and mercenaries.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Ghallanda Heir": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Persuasion"
+    ],
+    "feat": "Mark of Hospitality",
+    "description": "Mark of Hospitality; innkeepers and hosts.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Jorasco Heir": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Medicine",
+      "Stealth"
+    ],
+    "feat": "Mark of Healing",
+    "description": "Mark of Healing; healers and physicians.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Kundarak Heir": {
+    "abilities": [
+      "CON",
+      "INT",
+      "STR"
+    ],
+    "skills": [
+      "Arcana",
+      "Investigation"
+    ],
+    "feat": "Mark of Warding",
+    "description": "Mark of Warding; bankers and vault keepers.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Lyrandar Heir": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "STR"
+    ],
+    "skills": [
+      "Acrobatics",
+      "Nature"
+    ],
+    "feat": "Mark of Storm",
+    "description": "Mark of Storm; sailors and airship captains.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Medani Heir": {
+    "abilities": [
+      "DEX",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Investigation"
+    ],
+    "feat": "Mark of Detection",
+    "description": "Mark of Detection; investigators and spies.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Orien Heir": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Acrobatics",
+      "Athletics"
+    ],
+    "feat": "Mark of Passage",
+    "description": "Mark of Passage; couriers and caravan masters.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Phiarlan Heir": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Deception",
+      "Stealth"
+    ],
+    "feat": "Mark of Shadow",
+    "description": "Mark of Shadow; entertainers and spies.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Sivis Heir": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "History",
+      "Perception"
+    ],
+    "feat": "Mark of Scribing",
+    "description": "Mark of Scribing; scribes and message keepers.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Tharashk Heir": {
+    "abilities": [
+      "CON",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Perception",
+      "Survival"
+    ],
+    "feat": "Mark of Finding",
+    "description": "Mark of Finding; trackers and prospectors.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Thuranni Heir": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Performance",
+      "Stealth"
+    ],
+    "feat": "Mark of Shadow",
+    "description": "Mark of Shadow; performers and assassins.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "House Vadalis Heir": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "WIS"
+    ],
+    "skills": [
+      "Animal Handling",
+      "Nature"
+    ],
+    "feat": "Mark of Handling",
+    "description": "Mark of Handling; breeders and beast tamers.",
+    "source": "Eberron: Forge of the Artificer"
+  },
+  "Inquisitive": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "INT"
+    ],
+    "skills": [
+      "Insight",
+      "Investigation"
+    ],
+    "feat": "Alert",
+    "description": "Investigator who solves mysteries.",
+    "source": "Eberron: Forge of the Artificer"
   }
 };

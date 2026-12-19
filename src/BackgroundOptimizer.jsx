@@ -17,6 +17,14 @@ import { STAT_KEYS, getStandardArray } from "./utils/ability_rules.js";
    increases can't raise a score past it. */
 const SCORE_CAP = 20;
 
+/* Backgrounds grouped by book for the dropdown, Player's Handbook first. */
+const CORE_BOOK = "Player's Handbook";
+const BACKGROUND_GROUPS = Object.entries(BACKGROUNDS).reduce((groups, [name, bg]) => {
+  const book = bg.source || CORE_BOOK;
+  (groups[book] ||= []).push(name);
+  return groups;
+}, {});
+
 /* Option in the Background list that allows any ability for the bonuses. */
 const CUSTOM_BACKGROUND = "Custom";
 
@@ -508,14 +516,20 @@ export default function BackgroundOptimizer() {
                   aria-label="Background"
                 >
                   <option value="">— Choose Background —</option>
-                  {Object.keys(BACKGROUNDS).map((k) => (
-                    <option key={k} value={k}>
-                      {k}
-                    </option>
+                  {Object.entries(BACKGROUND_GROUPS).map(([book, names]) => (
+                    <optgroup key={book} label={book}>
+                      {names.map((k) => (
+                        <option key={k} value={k}>
+                          {k}
+                        </option>
+                      ))}
+                    </optgroup>
                   ))}
-                  <option value={CUSTOM_BACKGROUND}>
-                    Custom (any abilities)
-                  </option>
+                  <optgroup label="Other">
+                    <option value={CUSTOM_BACKGROUND}>
+                      Custom (any abilities)
+                    </option>
+                  </optgroup>
                 </select>
 
                 <div className="mt-2">
@@ -541,6 +555,12 @@ export default function BackgroundOptimizer() {
                         <option value="+1/+1/+1">+1 / +1 / +1</option>
                       </select>
                     </div>
+
+                    {BACKGROUNDS[background]?.source && (
+                      <p className="mt-2 text-xs italic text-muted">
+                        From {BACKGROUNDS[background].source}
+                      </p>
+                    )}
 
                     <div className="mt-2 text-sm text-muted">
                       Allowed: {allowed.map((a) => STAT_LABELS[a]).join(", ")}
