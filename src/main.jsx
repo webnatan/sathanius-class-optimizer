@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import App from "./App.jsx"; // your existing optimizer UI
 import LandingPage from "./pages/LandingPage.jsx";
+import LegalPage from "./pages/LegalPage.jsx";
 import "./index.css";
 
 // Page transition: the old page fades out, then the new one fades and rises in.
@@ -42,6 +43,7 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Page><LandingPage /></Page>} />
         <Route path="/optimizer" element={<Page><App /></Page>} />
+        <Route path="/legal" element={<Page><LegalPage /></Page>} />
         {/* Fallback to hero if an unknown path is visited */}
         <Route path="*" element={<Page><LandingPage /></Page>} />
       </Routes>

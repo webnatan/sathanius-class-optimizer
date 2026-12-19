@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import FanContentNotice from "../components/FanContentNotice.jsx";
 
 // Landing page for "D&D Class Optimizer"
 // Style: Arcane Library (warm candlelit ambience), left-aligned, mystical + modern
@@ -181,11 +182,7 @@ export default function LandingPage() {
       </main>
 
       {/* --- Footer (minimal) --- */}
-      <footer className="relative z-10 border-t border-white/5 py-8 text-center text-sm text-[#CFC6B5]/70">
-        <p>
-          © {new Date().getFullYear()} D&amp;D Class Optimizer — Built for the D&amp;D 2024 rules (5.5e, SRD 5.2). Unofficial fan tool, not affiliated with Wizards of the Coast.
-        </p>
-      </footer>
+      <FanContentNotice className="relative z-10 border-t border-white/5 px-6 py-8 text-center text-sm text-[#CFC6B5]/70" />
     </div>
   );
 }

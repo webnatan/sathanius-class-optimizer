@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import AbilitySelector from "./components/AbilitySelector.jsx";
+import FanContentNotice from "./components/FanContentNotice.jsx";
 import { BACKGROUNDS } from "./data_backgrounds.js";
 import {
   CLASS_DATA,
@@ -739,6 +740,8 @@ export default function BackgroundOptimizer() {
             </div>
           </div>
         </div>
+
+        <FanContentNotice className="mt-8 border-t border-line pt-6 text-center text-xs text-muted" />
 
         {/* Desktop & tablet column rules */}
         <style>{`

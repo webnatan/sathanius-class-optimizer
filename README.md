@@ -1,6 +1,6 @@
 ## D&D Class Optimizer (On going)
 
-Find the class that fits your ability scores. Roll, use the standard array or point buy, add your background bonuses, and compare every class under the D&D 2024 rules (5.5e, SRD 5.2).
+Find the class that fits your ability scores. Roll, use the standard array or point buy, add your background bonuses, and compare every class under the D&D 2024 rules (5.5e).
 
 Live: https://webnatan.github.io/dnd-class-optimizer/
 
@@ -24,3 +24,7 @@ To deploy:
 2. Commit and push `docs/` to `main`; GitHub Pages serves `main:/docs`
 
 This is a React + Vite + Tailwind Project
+
+## Fan content notice
+
+D&D Class Optimizer is unofficial Fan Content permitted under the [Fan Content Policy](https://company.wizards.com/en/legal/fancontentpolicy). Not approved/endorsed by Wizards. Portions of the materials used are property of Wizards of the Coast. ©Wizards of the Coast LLC.
