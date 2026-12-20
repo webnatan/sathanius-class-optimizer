@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import FanContentNotice from "../components/FanContentNotice.jsx";
 
@@ -71,13 +71,10 @@ export default function LandingPage() {
               transition={{ duration: 0.9, ease: "easeOut", delay: 0.2 }}
               className="mt-8"
             >
-              <Link
-                to="/optimizer"
-                className="inline-flex items-center gap-2 rounded-2xl border border-[#D4B483]/40 bg-[#1C1423]/60 px-5 py-3 text-base sm:text-lg font-medium text-[#F2E9D8] shadow-[0_0_0_1px_rgba(212,180,131,0.15)_inset] hover:bg-[#1C1423]/80 hover:border-[#D4B483]/60 transition"
-              >
+              <ArcaneButton to="/optimizer" variant="ring">
                 Let us begin
                 <span aria-hidden>→</span>
-              </Link>
+              </ArcaneButton>
             </motion.div>
           </div>
         </section>
@@ -168,12 +165,9 @@ export default function LandingPage() {
         <section className="relative border-t border-white/5">
           <div className="mx-auto max-w-3xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 text-center">
             <p className="font-['Cormorant_Garamond',serif] text-2xl sm:text-3xl text-[#F7F1E8]/95 mb-8">“I already know you're ready.”</p>
-            <Link
-              to="/optimizer"
-              className="inline-flex items-center gap-2 rounded-2xl border border-[#D4B483]/40 bg-[#1C1423]/60 px-5 py-3 text-base sm:text-lg font-medium text-[#F2E9D8] shadow-[0_0_0_1px_rgba(212,180,131,0.15)_inset] hover:bg-[#1C1423]/80 hover:border-[#D4B483]/60 transition"
-            >
+            <ArcaneButton to="/optimizer" variant="stars">
               Let us begin <span aria-hidden>→</span>
-            </Link>
+            </ArcaneButton>
           </div>
         </section>
       </main>
@@ -185,6 +179,136 @@ export default function LandingPage() {
 }
 
 /* ----------------- Small Components ----------------- */
+const BEGIN_BUTTON_CLASS =
+  "relative inline-flex items-center gap-2 rounded-2xl border border-[#D4B483]/40 bg-[#1C1423]/60 px-5 py-3 text-base sm:text-lg font-medium text-[#F2E9D8] shadow-[0_0_0_1px_rgba(212,180,131,0.15)_inset] hover:bg-[#1C1423]/80 hover:border-[#D4B483]/60 transition";
+
+// "Let us begin" link that shows a faint arcane aura while hovered or focused.
+// Both variants breathe a soft glow; "ring" adds a gold light circling the border,
+// "stars" adds small eight-pointed stars twinkling around it.
+function ArcaneButton({ to, variant = "ring", children }) {
+  const [lit, setLit] = useState(false);
+  const ring = variant === "ring";
+  return (
+    <span
+      className="relative inline-flex rounded-2xl"
+      onMouseEnter={() => setLit(true)}
+      onMouseLeave={() => setLit(false)}
+    >
+      <AnimatePresence>
+        {lit && (
+          <motion.span
+            key="aura"
+            aria-hidden
+            className="pointer-events-none absolute inset-0 rounded-2xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35 }}
+          >
+            <motion.span
+              className="absolute inset-0 rounded-2xl"
+              animate={{
+                boxShadow: ring
+                  ? ["0 0 10px 0 rgba(212,180,131,0.10)", "0 0 22px 2px rgba(212,180,131,0.24)"]
+                  : ["0 0 18px 2px rgba(212,180,131,0.22)", "0 0 10px 0 rgba(212,180,131,0.10)"],
+              }}
+              transition={{ duration: ring ? 1.6 : 1.1, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
+            />
+            {ring ? <AuraRing /> : <AuraStars />}
+          </motion.span>
+        )}
+      </AnimatePresence>
+      <Link
+        to={to}
+        className={BEGIN_BUTTON_CLASS}
+        onFocus={() => setLit(true)}
+        onBlur={() => setLit(false)}
+      >
+        {children}
+      </Link>
+    </span>
+  );
+}
+
+// A thin band of light travelling around the button's border.
+// The mask keeps only a 1px ring of the rotating gradient visible.
+const RING_MASK = "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)";
+function AuraRing() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl p-[1.5px] opacity-90"
+      style={{ WebkitMask: RING_MASK, WebkitMaskComposite: "xor", mask: RING_MASK, maskComposite: "exclude" }}
+    >
+      <motion.span
+        className="absolute left-1/2 top-1/2 aspect-square w-[300%]"
+        style={{
+          x: "-50%",
+          y: "-50%",
+          background: "conic-gradient(from 0deg, transparent 0deg 220deg, rgba(240,215,170,0.95) 315deg, transparent 360deg)",
+        }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+      />
+    </span>
+  );
+}
+
+// Eight-pointed star: long points up/down/left/right, shorter diagonal points,
+// all meeting at a small waist (`inner`). Drawn in a 24x24 box centred on 12,12.
+function starPath(cardinal, diagonal, inner) {
+  const points = [];
+  for (let k = 0; k < 16; k++) {
+    const r = k % 2 ? inner : k % 4 === 0 ? cardinal : diagonal;
+    const a = (k * Math.PI) / 8;
+    points.push(`${(12 + r * Math.sin(a)).toFixed(2)} ${(12 - r * Math.cos(a)).toFixed(2)}`);
+  }
+  return `M${points.join("L")}Z`;
+}
+const STAR_SHAPES = [
+  starPath(12, 9, 1.7), // long diagonals
+  starPath(12, 5.5, 1.4), // slim, short diagonals
+  starPath(11, 7, 2.8), // fuller body
+];
+
+// Small stars twinkling around the button: each one grows in with a slight turn,
+// shines briefly and fades, then starts again.
+const STARS = [
+  { left: "-3%", top: "18%", shape: 0, size: 18, duration: 1.6, delay: 0 },
+  { left: "20%", top: "-24%", shape: 1, size: 15, duration: 1.4, delay: 0.5 },
+  { left: "58%", top: "-30%", shape: 2, size: 17, duration: 1.8, delay: 0.95 },
+  { left: "102%", top: "28%", shape: 1, size: 16, duration: 1.5, delay: 0.25 },
+  { left: "82%", top: "112%", shape: 0, size: 13, duration: 1.7, delay: 0.75 },
+  { left: "12%", top: "110%", shape: 2, size: 13, duration: 1.5, delay: 1.2 },
+];
+function AuraStars() {
+  return (
+    <span aria-hidden className="pointer-events-none absolute inset-0">
+      {STARS.map((s) => (
+        <motion.svg
+          key={s.left + s.top}
+          viewBox="0 0 24 24"
+          className="absolute"
+          style={{
+            left: s.left,
+            top: s.top,
+            width: s.size,
+            height: s.size,
+            x: "-50%",
+            y: "-50%",
+            filter: "drop-shadow(0 0 3px rgba(242,213,155,0.75))",
+          }}
+          initial={{ scale: 0, rotate: -20, opacity: 0 }}
+          animate={{ scale: [0, 1, 0.9, 0], rotate: [-20, 0, 10, 25], opacity: [0, 0.9, 0.8, 0] }}
+          transition={{ duration: s.duration, delay: s.delay, repeat: Infinity, repeatDelay: 0.3, ease: "easeInOut" }}
+        >
+          <path d={STAR_SHAPES[s.shape]} fill="#F2D59B" />
+        </motion.svg>
+      ))}
+    </span>
+  );
+}
+
 function StepTitle({ children }) {
   return (
     <div className="flex items-center gap-3">

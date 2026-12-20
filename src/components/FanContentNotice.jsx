@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 export default function FanContentNotice({ className = "" }) {
   return (
     <footer className={className}>
+      Sathanius' Class Optimizer (2024-2026).{" "}
       Unofficial fan content, not approved or endorsed by Wizards of the Coast.{" "}
       <Link to="/legal" className="underline underline-offset-2 hover:opacity-80">
         Legal notice
