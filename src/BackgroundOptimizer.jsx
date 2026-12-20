@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import AbilitySelector from "./components/AbilitySelector.jsx";
 import FanContentNotice from "./components/FanContentNotice.jsx";
+import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
 import { BACKGROUNDS } from "./data_backgrounds.js";
 import {
   CLASS_DATA,
@@ -380,13 +381,15 @@ export default function BackgroundOptimizer() {
       <div className="w-full max-w-6xl p-6 rounded-2xl border border-line bg-surface/90 shadow-[0_0_0_1px_rgba(212,180,131,0.12)_inset] backdrop-blur-[1px]">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <Link
-              to="/"
-              className="text-sm text-muted hover:text-accent transition"
-            >
-              ← Back
-            </Link>
-            <h1 className="mt-1 font-display text-3xl sm:text-4xl font-semibold text-ink-strong">
+            {!LANDING_PAGE_LOCKED && (
+              <Link
+                to="/"
+                className="text-sm text-muted hover:text-accent transition"
+              >
+                ← Back
+              </Link>
+            )}
+            <h1 className="mt-1font-display text-3xl sm:text-4xl font-semibold text-ink-strong">
               Sathanius' Class Optimizer
             </h1>
             <div className="mt-2 h-px w-24 bg-gradient-to-r from-accent to-transparent" />

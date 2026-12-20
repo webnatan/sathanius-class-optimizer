@@ -1,10 +1,11 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import App from "./App.jsx"; // your existing optimizer UI
 import LandingPage from "./pages/LandingPage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
+import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
 import "./index.css";
 
 // Page transition: the old page fades out, then the new one fades and rises in.
@@ -37,15 +38,19 @@ function Page({ children }) {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  // The landing page, or the optimizer while the landing page is locked.
+  const home = LANDING_PAGE_LOCKED
+    ? <Navigate to="/optimizer" replace />
+    : <Page><LandingPage /></Page>;
   return (
     // Wait for the old page to leave, then start the new one at the top.
     <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo(0, 0)}>
       <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Page><LandingPage /></Page>} />
+        <Route path="/" element={home} />
         <Route path="/optimizer" element={<Page><App /></Page>} />
         <Route path="/legal" element={<Page><LegalPage /></Page>} />
-        {/* Fallback to hero if an unknown path is visited */}
-        <Route path="*" element={<Page><LandingPage /></Page>} />
+        {/* Unknown paths go home */}
+        <Route path="*" element={home} />
       </Routes>
     </AnimatePresence>
   );
