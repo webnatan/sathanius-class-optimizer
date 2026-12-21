@@ -122,13 +122,24 @@ export default function BackgroundOptimizer() {
     } catch {}
   }, [isDark, theme]);
 
-  // Switching modes resets the scores. "auto" rolls a fresh set (see selectMode).
+  // Scores (and dice) last seen on the Auto Roll tab, so leaving the tab by
+  // mistake doesn't lose them. Empty until the first roll.
+  const [autoMemory, setAutoMemory] = useState({
+    rolls: ["", "", "", "", "", ""],
+    breakdowns: [null, null, null, null, null, null],
+  });
+
+  // Switching modes resets the scores, except Auto Roll: it never rolls on its
+  // own (only its "Auto Roll" button does) and comes back with its last scores.
   const selectMode = (next) => {
+    if (mode === "auto" && next === "auto") return;
+    if (mode === "auto") setAutoMemory({ rolls, breakdowns });
+    setMode(next);
     if (next === "auto") {
-      rerollAll();
+      setRolls(autoMemory.rolls);
+      setBreakdowns(autoMemory.breakdowns);
       return;
     }
-    setMode(next);
     setBreakdowns([null, null, null, null, null, null]);
     if (next === "manual") setRolls(["", "", "", "", "", ""]);
     else if (next === "standard") setRolls(getStandardArray());
@@ -468,7 +479,11 @@ export default function BackgroundOptimizer() {
             {/* Auto Roll / Clear row: only on the Auto Roll tab */}
             {normalizedMode === "auto" && (
               <div className="mt-1 mb-3 flex items-center gap-2">
-                <button onClick={rerollAll} className={rollBtn}>
+                {/* Glows while there are no full results yet (also after Clear). */}
+                <button
+                  onClick={rerollAll}
+                  className={`${rollBtn} ${classesLocked ? "faint-glow" : ""}`}
+                >
                   Auto Roll
                 </button>
                 {/* Empties the scores but stays on the current tab. */}

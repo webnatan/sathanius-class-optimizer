@@ -49,6 +49,21 @@ body {
     radial-gradient(900px 500px at 80% 10%, rgba(136, 161, 103, 0.10), transparent 55%),
     rgb(var(--page));
 }
+/* Very faint, slow gold glow that draws the eye to a button (the Auto Roll button). */
+@keyframes faint-glow {
+  0%, 100% { box-shadow: 0 0 4px 0 rgb(var(--accent) / 0.12); }
+  50%      { box-shadow: 0 0 12px 1px rgb(var(--accent) / 0.32); }
+}
+.faint-glow {
+  animation: faint-glow 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faint-glow {
+    animation: none;
+    box-shadow: 0 0 8px 0 rgb(var(--accent) / 0.22);
+  }
+}
+
 .dark .app-bg {
   background:
     radial-gradient(1200px 600px at 15% 20%, rgba(212, 180, 131, 0.08), transparent 60%),
