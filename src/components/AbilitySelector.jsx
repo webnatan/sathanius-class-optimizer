@@ -73,10 +73,10 @@ export default function AbilitySelector({
   };
 
   const buttons = [
-    { key: 'manual', label: 'Manual Input' },
     { key: 'standard', label: 'Standard Array' },
     { key: 'pointbuy', label: 'Point Buy' },
     { key: 'auto', label: 'Auto Roll' },
+    { key: 'manual', label: 'Manual Input' },
   ];
 
   return (

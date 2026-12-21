@@ -34,6 +34,19 @@ const CUSTOM_BACKGROUND = "Custom";
 const MIN_SCORE = 1;
 const MAX_SCORE = SCORE_CAP;
 
+/* Class names in alphabetical order, the order the Classes list shows them. */
+const CLASS_NAMES = CLASS_DATA.map((c) => c.name).sort((a, b) => a.localeCompare(b));
+
+/* Small padlock shown beside the message while the class list is locked. */
+function LockIcon({ className = "" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+    </svg>
+  );
+}
+
 /* Labels */
 const STAT_LABELS = {
   STR: "Strength",
@@ -72,8 +85,9 @@ function permutations(arr) {
 }
 
 export default function BackgroundOptimizer() {
-  const [mode, setMode] = useState("manual"); // manual | auto | standard | pointbuy
-  const [rolls, setRolls] = useState(["", "", "", "", "", ""]);
+  // Starts on the Standard Array. Modes: standard | pointbuy | auto | manual
+  const [mode, setMode] = useState("standard");
+  const [rolls, setRolls] = useState(() => getStandardArray());
   const [breakdowns, setBreakdowns] = useState([
     null,
     null,
@@ -254,11 +268,17 @@ export default function BackgroundOptimizer() {
   const normalizedMode =
     typeof mode === "string" ? mode.trim().toLowerCase() : "";
 
+  // No class can be picked until all six scores are in.
+  const classesLocked = !compute.results;
+
   // Shared class names (colors come from theme tokens, see src/index.css).
   const panelCls = "p-4 rounded-xl bg-panel/80 border border-line flex flex-col";
   const headingCls = "font-display text-xl font-semibold text-accent";
   const actionBtn =
     "px-3 py-1 rounded-lg border border-line bg-field text-ink hover:border-accent/70 hover:bg-accent/10 transition";
+  // Auto Roll and Clear under the mode pills: a light gold tint sets them apart from the pills.
+  const rollBtn =
+    "px-3 py-1 rounded-lg border border-accent/40 bg-accent/10 text-ink-strong hover:border-accent/70 hover:bg-accent/20 transition";
   const fieldCls =
     "border border-line rounded-lg bg-field text-ink focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-80";
   const chipCls = (active) =>
@@ -445,19 +465,19 @@ export default function BackgroundOptimizer() {
               actionBtn={actionBtn}
             />
 
-            {/* Auto Roll / Clear row (hidden if pointbuy) */}
-            {normalizedMode !== "pointbuy" && (
+            {/* Auto Roll / Clear row: only on the Auto Roll tab */}
+            {normalizedMode === "auto" && (
               <div className="mt-1 mb-3 flex items-center gap-2">
-                <button onClick={rerollAll} className={actionBtn}>
+                <button onClick={rerollAll} className={rollBtn}>
                   Auto Roll
                 </button>
+                {/* Empties the scores but stays on the current tab. */}
                 <button
                   onClick={() => {
                     setRolls(["", "", "", "", "", ""]);
                     setBreakdowns([null, null, null, null, null, null]);
-                    setMode("manual");
                   }}
-                  className={actionBtn}
+                  className={rollBtn}
                 >
                   Clear
                 </button>
@@ -647,34 +667,41 @@ export default function BackgroundOptimizer() {
           <div className={`${panelCls} h-full`}>
             <h2 className={headingCls}>Classes</h2>
             <div className="mt-3 space-y-2 overflow-auto pr-2 flex-1">
-              {!compute.results && (
-                <div className="text-sm text-muted">{compute.error}</div>
+              {/* The classes are always listed, but locked until the scores are complete. */}
+              {classesLocked && (
+                <div className="flex items-start gap-2 text-sm text-muted">
+                  <LockIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <span>{compute.error}</span>
+                </div>
               )}
-              {compute.results &&
-                compute.results.map((r) => {
-                  const active = selectedClass === r.className;
-                  return (
-                    <div
-                      key={r.className}
-                      className={`rounded-lg border transition ${
-                        active
-                          ? "border-accent bg-accent/15"
-                          : "border-line bg-field hover:border-accent/60"
+              {CLASS_NAMES.map((name) => {
+                const active = !classesLocked && selectedClass === name;
+                return (
+                  <div
+                    key={name}
+                    className={`rounded-lg border transition ${
+                      classesLocked
+                        ? "border-line bg-field opacity-50"
+                        : active
+                        ? "border-accent bg-accent/15"
+                        : "border-line bg-field hover:border-accent/60"
+                    }`}
+                  >
+                    <button
+                      onClick={() => setSelectedClass(name)}
+                      disabled={classesLocked}
+                      aria-pressed={active}
+                      title={classesLocked ? compute.error : undefined}
+                      className={`w-full text-left p-3 font-medium disabled:cursor-not-allowed ${
+                        active ? "text-ink-strong" : "text-ink"
                       }`}
                     >
-                      <button
-                        onClick={() => setSelectedClass(r.className)}
-                        aria-pressed={active}
-                        className={`w-full text-left p-3 font-medium ${
-                          active ? "text-ink-strong" : "text-ink"
-                        }`}
-                      >
-                        {r.className}
-                      </button>
-                      {active && renderClassOptions(r.className)}
-                    </div>
-                  );
-                })}
+                      {name}
+                    </button>
+                    {active && renderClassOptions(name)}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
