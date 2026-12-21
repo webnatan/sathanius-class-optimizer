@@ -21,6 +21,9 @@ export const STYLE_NOTES = {
 /* Source for subclasses from Forgotten Realms: Heroes of Faerûn. */
 const HEROES_OF_FAERUN = "Forgotten Realms: Heroes of Faerûn";
 
+/* Source for subclasses from D&D: World of Warcraft (it adds no backgrounds). */
+const WORLD_OF_WARCRAFT = "D&D: World of Warcraft";
+
 export const CLASS_DATA = [
   {
     // Intelligence caster in light/medium armor; CON and INT saves.
@@ -50,6 +53,13 @@ export const CLASS_DATA = [
       { name: "Path of the Wild Heart" },
       { name: "Path of the World Tree" },
       { name: "Path of the Zealot" },
+      {
+        name: "Path of the Elements",
+        source: WORLD_OF_WARCRAFT,
+        weights: { CON: 5 },
+        note: "Elemental attacks and their save DC use Constitution, so it matters as much as Strength.",
+      },
+      { name: "Path of the Spiritual Guardian", source: WORLD_OF_WARCRAFT },
     ],
   },
   {
@@ -95,6 +105,16 @@ export const CLASS_DATA = [
           Dexterity: { STR: 0, DEX: 3 },
         },
         note: "Weapon-focused front-liner: Strength and Constitution matter more.",
+      },
+      {
+        name: "Discipline Domain",
+        source: WORLD_OF_WARCRAFT,
+        note: "Attacks, healing and barriers all use Wisdom, so the Cleric priorities still apply.",
+      },
+      {
+        name: "Shadow Domain",
+        source: WORLD_OF_WARCRAFT,
+        note: "Damage features scale with Wisdom, so the Cleric priorities still apply.",
       },
     ],
   },
@@ -148,6 +168,11 @@ export const CLASS_DATA = [
       { name: "Warrior of Shadow" },
       { name: "Warrior of the Elements" },
       { name: "Warrior of the Open Hand" },
+      {
+        name: "Warrior of Mystic Brews",
+        source: WORLD_OF_WARCRAFT,
+        note: "Brews use Wisdom for their save DC and healing dice, so the Monk priorities still apply.",
+      },
     ],
   },
   {
@@ -171,6 +196,16 @@ export const CLASS_DATA = [
         note: "Without armor, AC is 10 + Dexterity + Charisma: Dexterity matters more.",
       },
       { name: "Oath of Vengeance" },
+      {
+        name: "Oath of the Ebon Blade",
+        source: WORLD_OF_WARCRAFT,
+        note: "Death Coil uses Charisma and runes go on a melee weapon, so the Paladin priorities still apply.",
+      },
+      {
+        name: "Oath of the Holy",
+        source: WORLD_OF_WARCRAFT,
+        note: "Healing spells use Charisma, so the Paladin priorities still apply.",
+      },
     ],
   },
   {
@@ -203,6 +238,12 @@ export const CLASS_DATA = [
         weights: { WIS: 5 },
         note: "Healing and stunning features scale with Wisdom.",
       },
+      {
+        name: "Demon Hunter",
+        source: WORLD_OF_WARCRAFT,
+        weights: { WIS: 5 },
+        note: "Soul fragments, their damage and healing scale with Wisdom.",
+      },
     ],
   },
   {
@@ -223,6 +264,12 @@ export const CLASS_DATA = [
       },
       { name: "Soulknife" },
       { name: "Thief" },
+      {
+        name: "Swashbuckler",
+        source: WORLD_OF_WARCRAFT,
+        weights: { CON: 3, INT: 1, CHA: 2 },
+        note: "Melee duelist that adds Charisma to Initiative: Constitution and Charisma matter more than Intelligence.",
+      },
     ],
   },
   {

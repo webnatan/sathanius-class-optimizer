@@ -65,6 +65,12 @@ export default function LegalPage() {
             . Not approved/endorsed by Wizards. Portions of the materials used are
             property of Wizards of the Coast. ©Wizards of the Coast LLC.
           </p>
+          <p>
+            World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or
+            registered trademarks of Blizzard Entertainment, Inc. in the U.S. and/or
+            other countries. This site is not affiliated with or endorsed by Blizzard
+            Entertainment.
+          </p>
         </section>
 
         <section className="space-y-2">
