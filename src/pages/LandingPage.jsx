@@ -84,25 +84,25 @@ export default function LandingPage() {
           <div className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
             <Feature
               title="Class Resonance Analysis"
-              body="Your strengths, inclinations, and combat temperament are mapped to archetypes to reveal where your spirit aligns."
+              body="Your strengths, inclinations, and combat temperament are weighed against every class to reveal where your spirit truly belongs."
               Icon={AbilityChartIcon}
             />
 
             <Feature
               title="Ability Score Tools"
-              body="Roll the bones, choose the standard array, or weave destiny through precise point buy — all within one calm interface."
+              body="Roll the bones, take the standard array, or weave your destiny with precise point buy. It all happens in one calm interface."
               Icon={D20Icon}
             />
 
             <Feature
               title="Build Suggestions"
-              body="Early-level guidance with feats, styles, and background synergies — offered as gentle counsel, never command."
+              body="Guidance for your early levels on feats, weapon styles, and background synergies. Think of it as gentle counsel, never a command."
               Icon={BookIcon}
             />
 
             <Feature
               title="Built for D&D 2024 (5.5e)"
-              body="Follows the 2024 rules and SRD 5.2 — backgrounds, ability bonuses, all twelve classes and the Artificer. Free for seekers, safe for creators."
+              body="Follows the 2024 rules and SRD 5.2, with their backgrounds, ability bonuses, all twelve classes, and the Artificer. Open to every seeker, now and always."
               Icon={ShieldCheckIcon}
             />
           </div>
@@ -116,7 +116,7 @@ export default function LandingPage() {
               <li>
                 <StepTitle>Attune to Your Essence</StepTitle>
                 <StepBody>
-                  Speak your ability scores into the tome — whether rolled by chance, chosen with care, or shaped through point buy.
+                  Speak your ability scores into the tome, whether rolled by chance, chosen with care, or shaped through point buy.
                 </StepBody>
               </li>
               <li>
@@ -128,13 +128,13 @@ export default function LandingPage() {
               <li>
                 <StepTitle>Witness the Unveiling</StepTitle>
                 <StepBody>
-                  A class will call to you — not as command, but as recognition.
+                  A class will call to you. Not as a command, but as something you recognize.
                 </StepBody>
               </li>
               <li>
                 <StepTitle>Choose to Accept or Defy</StepTitle>
                 <StepBody>
-                  Follow the suggested path… or write a new stanza in your legend. Both are true to you.
+                  Follow the suggested path… or write a new verse of your own legend. Either choice is true to who you are.
                 </StepBody>
               </li>
             </ol>
@@ -146,8 +146,8 @@ export default function LandingPage() {
           <div className="mx-auto max-w-4xl px-6 sm:px-8 md:px-10 lg:px-12 py-16">
             <blockquote className="font-['Cormorant_Garamond',serif] text-xl sm:text-2xl text-[#F7F1E8]/95 leading-relaxed">
               <p>
-                “Names have power. Choices even more so. Do not fret — your path has never been hidden from you. It has only waited for you to look.
-                Come — let us turn these pages together. I will not lead, nor follow. We will simply walk. And in the quiet between breaths… you will recognize yourself.”
+                “Names have power. Choices even more so. Do not fret. Your path has never been hidden from you; it has only been waiting for you to look.
+                Come, let us turn these pages together. I will neither lead nor follow. We will simply walk. And in the quiet between breaths… you will recognize yourself.”
               </p>
             </blockquote>
             <footer className="mt-6 text-right">
