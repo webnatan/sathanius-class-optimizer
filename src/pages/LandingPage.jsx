@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import FanContentNotice from "../components/FanContentNotice.jsx";
+import { ThemeToggle, useTheme } from "../theme.jsx";
 
 // Landing page for "Sathanius' Class Optimizer"
 // Style: Arcane Library (warm candlelit ambience), left-aligned, mystical + modern
@@ -19,22 +20,12 @@ const SATHANIUS_TITLES = [
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-[#0f0c12] text-[#F2E9D8] overflow-hidden">
+    <div className="relative min-h-screen bg-page text-ink overflow-hidden">
       {/* --- Background layers: warm library ambience using layered gradients --- */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(1200px 600px at 15% 20%, rgba(212,180,131,0.08), transparent 60%),"
-              + "radial-gradient(900px 500px at 80% 10%, rgba(136,161,103,0.06), transparent 55%),"
-              + "radial-gradient(1200px 700px at 50% 90%, rgba(255,210,150,0.05), transparent 60%),"
-              + "linear-gradient(180deg, #1C1423 0%, #0D0A0F 100%)",
-            filter: "saturate(1.05)",
-          }}
-        />
-        {/* soft vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(0,0,0,0.55))]" />
+        <div className="app-bg absolute inset-0" />
+        {/* soft vignette (dark only) */}
+        <div className="absolute inset-0 hidden dark:block bg-[radial-gradient(ellipse_at_center,transparent_60%,rgba(0,0,0,0.55))]" />
       </div>
 
       {/* --- Floating whisper sigils (very subtle) --- */}
@@ -42,16 +33,17 @@ export default function LandingPage() {
 
       {/* --- HERO --- */}
       <main className="relative z-10">
-        <section className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 pt-32 pb-20">
+        <section className="relative mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 pt-32 pb-20">
+          <ThemeToggle className="absolute top-6 right-6 sm:right-8 md:right-10 lg:right-12" />
           <div className="md:max-w-3xl">
             {/* left margin illuminated line */}
-            <div className="mb-6 h-10 w-[2px] bg-gradient-to-b from-[#D4B483] to-transparent opacity-70" />
+            <div className="mb-6 h-10 w-[2px] bg-gradient-to-b from-accent to-transparent opacity-70" />
 
             <motion.h1
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: "easeOut" }}
-              className="font-[500] tracking-[0.01em] text-3xl sm:text-5xl leading-tight text-[#F7F1E8] font-['Cormorant_Garamond',serif]"
+              className="font-[500] tracking-[0.01em] text-3xl sm:text-5xl leading-tight text-ink-strong font-['Cormorant_Garamond',serif]"
             >
               Sathanius' Class Optimizer
             </motion.h1>
@@ -60,7 +52,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.9, ease: "easeOut", delay: 0.1 }}
-              className="mt-4 text-lg sm:text-xl text-[#E9DFCE]/90 font-['Inter',system-ui,sans-serif]"
+              className="mt-4 text-lg sm:text-xl text-ink/90 font-['Inter',system-ui,sans-serif]"
             >
               A quiet revelation for those who seek their true form.
             </motion.p>
@@ -80,7 +72,7 @@ export default function LandingPage() {
         </section>
 
         {/* --- FEATURES: two-column grid, all aligned the same way --- */}
-        <section className="relative border-t border-white/5 bg-[#100d14]/60">
+        <section className="relative border-t border-line dark:border-white/5 bg-surface/60 dark:bg-[#100d14]/60">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
             <Feature
               title="Class Resonance Analysis"
@@ -109,10 +101,10 @@ export default function LandingPage() {
         </section>
 
         {/* --- HOW IT WORKS: Arcane Rite --- */}
-        <section className="relative border-t border-white/5">
+        <section className="relative border-t border-line dark:border-white/5">
           <div className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 py-16">
-            <h2 className="font-['Cormorant_Garamond',serif] text-2xl sm:text-3xl text-[#F7F1E8] mb-8">How it works</h2>
-            <ol className="space-y-6 text-[#E9DFCE]/90 font-['Inter',system-ui,sans-serif]">
+            <h2 className="font-['Cormorant_Garamond',serif] text-2xl sm:text-3xl text-ink-strong mb-8">How it works</h2>
+            <ol className="space-y-6 text-ink/90 font-['Inter',system-ui,sans-serif]">
               <li>
                 <StepTitle>Attune to Your Essence</StepTitle>
                 <StepBody>
@@ -142,17 +134,17 @@ export default function LandingPage() {
         </section>
 
         {/* --- LORE NOTE: Fey Charm --- */}
-        <section className="relative border-t border-white/5 bg-[#100d14]/60">
+        <section className="relative border-t border-line dark:border-white/5 bg-surface/60 dark:bg-[#100d14]/60">
           <div className="mx-auto max-w-4xl px-6 sm:px-8 md:px-10 lg:px-12 py-16">
-            <blockquote className="font-['Cormorant_Garamond',serif] text-xl sm:text-2xl text-[#F7F1E8]/95 leading-relaxed">
+            <blockquote className="font-['Cormorant_Garamond',serif] text-xl sm:text-2xl text-ink-strong/95 leading-relaxed">
               <p>
                 “Names have power. Choices even more so. Do not fret. Your path has never been hidden from you; it has only been waiting for you to look.
                 Come, let us turn these pages together. I will neither lead nor follow. We will simply walk. And in the quiet between breaths… you will recognize yourself.”
               </p>
             </blockquote>
             <footer className="mt-6 text-right">
-              <p className="font-['Cormorant_Garamond',serif] text-xl text-[#D4B483]">— Sathanius Heller</p>
-              <ul className="mt-1 space-y-0.5 text-sm italic text-[#E9DFCE]/70 font-['Inter',system-ui,sans-serif]">
+              <p className="font-['Cormorant_Garamond',serif] text-xl text-accent">— Sathanius Heller</p>
+              <ul className="mt-1 space-y-0.5 text-sm italic text-ink/70 font-['Inter',system-ui,sans-serif]">
                 {SATHANIUS_TITLES.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -162,9 +154,9 @@ export default function LandingPage() {
         </section>
 
         {/* --- FINAL CALL --- */}
-        <section className="relative border-t border-white/5">
+        <section className="relative border-t border-line dark:border-white/5">
           <div className="mx-auto max-w-3xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 text-center">
-            <p className="font-['Cormorant_Garamond',serif] text-2xl sm:text-3xl text-[#F7F1E8]/95 mb-8">“I already know you're ready.”</p>
+            <p className="font-['Cormorant_Garamond',serif] text-2xl sm:text-3xl text-ink-strong/95 mb-8">“I already know you're ready.”</p>
             <ArcaneButton to="/optimizer" variant="stars">
               Let us begin <span aria-hidden>→</span>
             </ArcaneButton>
@@ -173,14 +165,14 @@ export default function LandingPage() {
       </main>
 
       {/* --- Footer (minimal) --- */}
-      <FanContentNotice className="relative z-10 border-t border-white/5 px-6 py-8 text-center text-sm text-[#CFC6B5]/70" />
+      <FanContentNotice className="relative z-10 border-t border-line dark:border-white/5 px-6 py-8 text-center text-sm text-muted dark:text-muted/70" />
     </div>
   );
 }
 
 /* ----------------- Small Components ----------------- */
 const BEGIN_BUTTON_CLASS =
-  "relative inline-flex items-center gap-2 rounded-2xl border border-[#D4B483]/40 bg-[#1C1423]/60 px-5 py-3 text-base sm:text-lg font-medium text-[#F2E9D8] shadow-[0_0_0_1px_rgba(212,180,131,0.15)_inset] hover:bg-[#1C1423]/80 hover:border-[#D4B483]/60 transition";
+  "relative inline-flex items-center gap-2 rounded-2xl border border-accent/40 bg-field dark:bg-panel/60 px-5 py-3 text-base sm:text-lg font-medium text-ink-strong shadow-[0_0_0_1px_rgb(var(--glow)/0.15)_inset] hover:bg-surface dark:hover:bg-panel/80 hover:border-accent/60 transition";
 
 // "Let us begin" link that shows a faint arcane aura while hovered or focused.
 // Both variants breathe a soft glow; "ring" adds a gold light circling the border,
@@ -188,6 +180,8 @@ const BEGIN_BUTTON_CLASS =
 function ArcaneButton({ to, variant = "ring", children }) {
   const [lit, setLit] = useState(false);
   const ring = variant === "ring";
+  // --glow from src/index.css, spelled out because animated colors can't use variables.
+  const glow = useTheme().isDark ? "212,180,131" : "138,104,52";
   return (
     <span
       className="relative inline-flex rounded-2xl"
@@ -209,8 +203,8 @@ function ArcaneButton({ to, variant = "ring", children }) {
               className="absolute inset-0 rounded-2xl"
               animate={{
                 boxShadow: ring
-                  ? ["0 0 10px 0 rgba(212,180,131,0.10)", "0 0 22px 2px rgba(212,180,131,0.24)"]
-                  : ["0 0 18px 2px rgba(212,180,131,0.22)", "0 0 10px 0 rgba(212,180,131,0.10)"],
+                  ? [`0 0 10px 0 rgba(${glow},0.10)`, `0 0 22px 2px rgba(${glow},0.24)`]
+                  : [`0 0 18px 2px rgba(${glow},0.22)`, `0 0 10px 0 rgba(${glow},0.10)`],
               }}
               transition={{ duration: ring ? 1.6 : 1.1, repeat: Infinity, repeatType: "mirror", ease: "easeInOut" }}
             />
@@ -245,7 +239,7 @@ function AuraRing() {
         style={{
           x: "-50%",
           y: "-50%",
-          background: "conic-gradient(from 0deg, transparent 0deg 220deg, rgba(240,215,170,0.95) 315deg, transparent 360deg)",
+          background: "conic-gradient(from 0deg, transparent 0deg 220deg, rgb(var(--ring) / 0.95) 315deg, transparent 360deg)",
         }}
         animate={{ rotate: 360 }}
         transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
@@ -296,13 +290,13 @@ function AuraStars() {
             height: s.size,
             x: "-50%",
             y: "-50%",
-            filter: "drop-shadow(0 0 3px rgba(242,213,155,0.75))",
+            filter: "drop-shadow(0 0 3px rgb(var(--spark) / 0.75))",
           }}
           initial={{ scale: 0, rotate: -20, opacity: 0 }}
           animate={{ scale: [0, 1, 0.9, 0], rotate: [-20, 0, 10, 25], opacity: [0, 0.9, 0.8, 0] }}
           transition={{ duration: s.duration, delay: s.delay, repeat: Infinity, repeatDelay: 0.3, ease: "easeInOut" }}
         >
-          <path d={STAR_SHAPES[s.shape]} fill="#F2D59B" />
+          <path d={STAR_SHAPES[s.shape]} fill="rgb(var(--spark))" />
         </motion.svg>
       ))}
     </span>
@@ -312,13 +306,13 @@ function AuraStars() {
 function StepTitle({ children }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="h-[1px] w-6 bg-[#D4B483]/60" />
-      <h3 className="font-['Cormorant_Garamond',serif] text-xl text-[#F7F1E8]">{children}</h3>
+      <span className="h-[1px] w-6 bg-accent/60" />
+      <h3 className="font-['Cormorant_Garamond',serif] text-xl text-ink-strong">{children}</h3>
     </div>
   );
 }
 function StepBody({ children }) {
-  return <p className="ml-9 mt-2 text-base text-[#E9DFCE]/85">{children}</p>;
+  return <p className="ml-9 mt-2 text-base text-ink/85">{children}</p>;
 }
 
 function Feature({ title, body, Icon }) {
@@ -331,13 +325,13 @@ function Feature({ title, body, Icon }) {
       <div
         onMouseEnter={() => { setActive(true); setPlays((n) => n + 1); }}
         onMouseLeave={() => setActive(false)}
-        className="shrink-0 grid h-14 w-14 place-items-center rounded-full border border-[#D4B483]/30 bg-[#D4B483]/5 shadow-[0_0_24px_rgba(212,180,131,0.08)] transition-colors duration-300 hover:border-[#D4B483]/60"
+        className="shrink-0 grid h-14 w-14 place-items-center rounded-full border border-accent/30 bg-accent/5 shadow-[0_0_24px_rgb(var(--glow)/0.08)] transition-colors duration-300 hover:border-accent/60"
       >
-        <Icon className="h-8 w-8 text-[#D4B483]" active={active} plays={plays} />
+        <Icon className="h-8 w-8 text-accent" active={active} plays={plays} />
       </div>
       <div>
-        <h3 className="font-['Cormorant_Garamond',serif] text-2xl text-[#F7F1E8]">{title}</h3>
-        <p className="mt-2 text-[#E9DFCE]/85 font-['Inter',system-ui,sans-serif]">{body}</p>
+        <h3 className="font-['Cormorant_Garamond',serif] text-2xl text-ink-strong">{title}</h3>
+        <p className="mt-2 text-ink/85 font-['Inter',system-ui,sans-serif]">{body}</p>
       </div>
     </div>
   );
@@ -410,7 +404,7 @@ function BookIcon({ className = "", plays = 0 }) {
         <motion.path
           key={plays}
           d="M12 6.5c2.2-1.5 5.2-2 8.5-1.5v13c-3.3-.5-6.3 0-8.5 1.5z"
-          fill="#1b1520"
+          fill="rgb(var(--panel))"
           style={{ originX: 0, originY: 0.5 }}
           initial={{ scaleX: 1, opacity: 0 }}
           animate={{ scaleX: -1, opacity: [0, 1, 1, 0] }}
@@ -478,7 +472,7 @@ function WhisperSigils() {
           style={{ top: p.top, left: p.left }}
         >
           <div style={{ width: p.size, height: p.size }}>
-            <ArcaneSigil className="text-[#D4B483] w-full h-full" />
+            <ArcaneSigil className="text-accent w-full h-full" />
           </div>
         </motion.div>
       ))}

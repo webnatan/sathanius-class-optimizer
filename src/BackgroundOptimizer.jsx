@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import AbilitySelector from "./components/AbilitySelector.jsx";
 import FanContentNotice from "./components/FanContentNotice.jsx";
 import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
+import { ThemeToggle } from "./theme.jsx";
 import { BACKGROUNDS } from "./data_backgrounds.js";
 import {
   CLASS_DATA,
@@ -104,23 +105,7 @@ export default function BackgroundOptimizer() {
   const [subclasses, setSubclasses] = useState({});
   // Chosen weapon focus (Strength/Dexterity) per class name.
   const [styles, setStyles] = useState({});
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem("dnd_theme") || "dark";
-    } catch {
-      return "dark";
-    }
-  });
   const [hoverIndex, setHoverIndex] = useState(null);
-
-  const isDark = theme === "dark";
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark);
-    try {
-      localStorage.setItem("dnd_theme", theme);
-    } catch {}
-  }, [isDark, theme]);
 
   // Scores (and dice) last seen on the Auto Roll tab, so leaving the tab by
   // mistake doesn't lose them. Empty until the first roll.
@@ -431,26 +416,7 @@ export default function BackgroundOptimizer() {
             </p>
           </div>
 
-          <div
-            className="flex items-center gap-1 p-1 rounded-full border border-line bg-field"
-            role="group"
-            aria-label="Color theme"
-          >
-            {["light", "dark"].map((t) => (
-              <button
-                key={t}
-                onClick={() => setTheme(t)}
-                aria-pressed={theme === t}
-                className={`px-3 py-1 rounded-full text-sm capitalize transition ${
-                  theme === t
-                    ? "bg-accent text-accent-ink font-semibold"
-                    : "text-muted hover:text-ink"
-                }`}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
+          <ThemeToggle />
         </div>
 
         {/* Layout:

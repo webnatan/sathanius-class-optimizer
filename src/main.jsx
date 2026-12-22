@@ -6,6 +6,7 @@ import App from "./App.jsx"; // your existing optimizer UI
 import LandingPage from "./pages/LandingPage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
 import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
+import { ThemeProvider } from "./theme.jsx";
 import "./index.css";
 
 // Page transition: the old page fades out, then the new one fades and rises in.
@@ -62,7 +63,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <BrowserRouter basename="/sathanius-class-optimizer">
       {/* Honors the OS "reduce motion" setting: fades only, no movement. */}
       <MotionConfig reducedMotion="user">
-        <AnimatedRoutes />
+        <ThemeProvider>
+          <AnimatedRoutes />
+        </ThemeProvider>
       </MotionConfig>
     </BrowserRouter>
   </React.StrictMode>

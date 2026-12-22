@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 /* Theme palette (RGB triplets, used through tailwind.config.cjs).
-   Dark matches the landing page; light is its parchment counterpart. */
+   Dark is the original candlelit look; light is its parchment counterpart.
+   glow, ring and spark color the landing page's hover effects. */
 :root {
   --page: 243 236 223;       /* #F3ECDF parchment */
   --surface: 251 247 239;    /* #FBF7EF */
@@ -15,6 +16,9 @@
   --muted: 110 98 88;        /* #6E6258 */
   --accent: 138 104 52;      /* #8A6834 deep gold, readable on parchment */
   --accent-ink: 255 250 240;
+  --glow: 138 104 52;
+  --ring: 150 108 44;
+  --spark: 184 134 50;       /* #B88632 */
   color-scheme: light;
 }
 
@@ -29,6 +33,9 @@
   --muted: 207 198 181;      /* #CFC6B5 */
   --accent: 212 180 131;     /* #D4B483 antique gold */
   --accent-ink: 28 20 35;
+  --glow: 212 180 131;
+  --ring: 240 215 170;
+  --spark: 242 213 155;      /* #F2D59B */
   color-scheme: dark;
 }
 
@@ -42,7 +49,7 @@ body {
     Roboto, "Helvetica Neue", Arial;
 }
 
-/* Candlelit page background, same layers as the landing page. */
+/* Candlelit page background. */
 .app-bg {
   background:
     radial-gradient(1200px 600px at 15% 20%, rgba(212, 180, 131, 0.18), transparent 60%),

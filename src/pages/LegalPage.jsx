@@ -1,7 +1,8 @@
-import React, { useEffect } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 import { BACKGROUNDS } from "../data_backgrounds.js";
 import { CLASS_DATA } from "../data_classes.js";
+import { ThemeToggle } from "../theme.jsx";
 
 const POLICY_URL = "https://company.wizards.com/en/legal/fancontentpolicy";
 
@@ -21,17 +22,6 @@ const BOOKS = [
 export default function LegalPage() {
   const navigate = useNavigate();
 
-  // Follow the Light/Dark choice made on the optimizer page.
-  useEffect(() => {
-    let theme = "dark";
-    try {
-      theme = localStorage.getItem("dnd_theme") || "dark";
-    } catch {
-      // Storage unavailable: keep the dark default.
-    }
-    document.documentElement.classList.toggle("dark", theme === "dark");
-  }, []);
-
   // Return to the page the visitor came from, or to the landing page.
   const goBack = () => {
     if (window.history.state?.idx > 0) navigate(-1);
@@ -41,12 +31,15 @@ export default function LegalPage() {
   return (
     <div className="app-bg min-h-screen flex items-start justify-center p-4 sm:p-8 text-ink">
       <article className="w-full max-w-2xl p-6 sm:p-8 rounded-2xl border border-line bg-surface/90 space-y-6">
-        <button
-          onClick={goBack}
-          className="text-sm text-muted hover:text-ink transition-colors"
-        >
-          ← Back
-        </button>
+        <div className="flex items-center justify-between gap-4">
+          <button
+            onClick={goBack}
+            className="text-sm text-muted hover:text-ink transition-colors"
+          >
+            ← Back
+          </button>
+          <ThemeToggle />
+        </div>
 
         <h1 className="font-display text-3xl text-ink-strong">Legal notice</h1>
 

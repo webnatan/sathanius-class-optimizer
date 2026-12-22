@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -26,8 +26,16 @@
 
     <!-- Theme Color for Browser UI -->
     <meta name="theme-color" content="#1C1423" />
+
+    <!-- Apply a saved light theme before the first paint (see src/theme.jsx) -->
+    <script>
+      try {
+        if (localStorage.getItem("dnd_theme") === "light")
+          document.documentElement.classList.remove("dark");
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#0f0c12] min-h-screen">
+  <body class="bg-page min-h-screen">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
