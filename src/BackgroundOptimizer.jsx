@@ -40,6 +40,8 @@ const BACKGROUND_GROUPS = Object.entries(BACKGROUNDS).reduce((groups, [name, bg]
 const MIN_SCORE = 1;
 const MAX_SCORE = SCORE_CAP;
 
+const NO_SPECIES = { species: "", speciesOption: "", size: "" };
+
 /* Class names in alphabetical order, the order the Classes list shows them. */
 const CLASS_NAMES = CLASS_DATA.map((c) => c.name).sort((a, b) => a.localeCompare(b));
 
@@ -87,6 +89,8 @@ export default function BackgroundOptimizer() {
   const [styles, setStyles] = useState({});
   const [hoverIndex, setHoverIndex] = useState(null);
   const [characterName, setCharacterName] = useState("");
+  // Only for the character sheet; species don't change the calculator's results.
+  const [speciesPick, setSpeciesPick] = useState(NO_SPECIES);
 
   // Scores (and dice) last seen on the Auto Roll tab, so leaving the tab by
   // mistake doesn't lose them. Empty until the first roll.
@@ -259,6 +263,7 @@ export default function BackgroundOptimizer() {
           availableStyles(selectedClass, subclasses[selectedClass]).length > 0
             ? resolveStyle(selectedClass, subclasses[selectedClass], styles[selectedClass])
             : null,
+        ...speciesPick,
       }
     : null;
 
@@ -276,6 +281,7 @@ export default function BackgroundOptimizer() {
     setSelectedClass(c.className);
     setSubclasses((prev) => ({ ...prev, [c.className]: c.subclass }));
     setStyles((prev) => ({ ...prev, [c.className]: c.style }));
+    setSpeciesPick({ species: c.species, speciesOption: c.speciesOption, size: c.size });
     setCharacterName(c.name);
   };
 
@@ -784,11 +790,14 @@ export default function BackgroundOptimizer() {
           name={characterName}
           onNameChange={setCharacterName}
           onOpen={openCharacter}
+          speciesPick={speciesPick}
+          onSpeciesChange={setSpeciesPick}
           missingBonuses={Boolean(background) && openSlot >= 0}
           panelCls={panelCls}
           headingCls={headingCls}
           actionBtn={actionBtn}
           fieldCls={fieldCls}
+          chipCls={chipCls}
         />
 
         <FanContentNotice className="mt-8 border-t border-line pt-6 text-center text-xs text-muted" />

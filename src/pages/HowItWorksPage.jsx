@@ -574,6 +574,12 @@ export default function HowItWorksPage() {
               anyway. Only the suggestion for background bonuses looks at modifiers.
             </li>
             <li>
+              <strong className="text-ink-strong">It doesn't use your species.</strong>{" "}
+              In the 2024 rules, species don't raise ability scores. Yours only
+              goes on the character sheet, where it can change things like Hit
+              Points and speed.
+            </li>
+            <li>
               <strong className="text-ink-strong">It doesn't look past character creation.</strong>{" "}
               Feats, ability increases from level 4 on, magic items and
               multiclassing aren't counted.

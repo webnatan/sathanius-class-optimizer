@@ -81,7 +81,7 @@ body {
 
 /* Printing: white paper in both themes. */
 @media print {
-  @page { margin: 18mm; }
+  @page { margin: 15mm; }
   :root,
   .dark {
     color-scheme: light;

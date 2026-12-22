@@ -1,4 +1,7 @@
 import { useState } from "react";
+import SpeciesPicker from "./SpeciesPicker.jsx";
+import { BACKGROUNDS } from "../data_backgrounds.js";
+import { speciesSheet } from "../data_species.js";
 import {
   deleteCharacter,
   findByName,
@@ -19,16 +22,28 @@ function printCharacter(name) {
   window.print();
 }
 
-/* One line with the level 1 numbers that also go on the printed page. */
-function LevelOneLine({ character, final }) {
+/* Feats that can be taken more than once. */
+const REPEATABLE_FEATS = ["Magic Initiate", "Skilled"];
+
+/* The level 1 numbers and species traits that also go on the printed page. */
+function SheetPreview({ character, final, species }) {
   const { hitPoints, hitPointParts, proficiency, saves } = levelOne(character, final);
   const proficient = STAT_KEYS.filter((s) => saves[s].proficient);
   const items = [
     ["Hit points", hitPoints, `(${hitPointParts})`],
     ["Proficiency bonus", signed(proficiency)],
     ["Proficient saves", proficient.map((s) => `${STAT_LABELS[s]} ${signed(saves[s].bonus)}`).join(", ")],
+    ...(species
+      ? [
+          ["Speed", `${species.speed} feet`],
+          ["Size", species.size],
+          ["Darkvision", species.darkvision ? `${species.darkvision} feet` : "None"],
+          ["Creature type", species.type],
+        ]
+      : []),
   ];
   return (
+    <>
     <dl className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm">
       {items.map(([label, value, note]) => (
         <div key={label}>
@@ -40,6 +55,17 @@ function LevelOneLine({ character, final }) {
         </div>
       ))}
     </dl>
+    {species && (
+      <dl className="mt-3 grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-2 text-sm">
+        {species.traits.map(([trait, summary]) => (
+          <div key={trait}>
+            <dt className="inline font-medium text-ink-strong">{trait}. </dt>
+            <dd className="inline text-muted">{summary}</dd>
+          </div>
+        ))}
+      </dl>
+    )}
+    </>
   );
 }
 
@@ -57,11 +83,19 @@ export default function CharacterPanel({
   headingCls,
   actionBtn,
   fieldCls,
+  chipCls,
+  speciesPick,
+  onSpeciesChange,
 }) {
   const [saved, setSaved] = useState(loadCharacters);
   const [message, setMessage] = useState("");
   // Id of the character whose Delete button was clicked once.
   const [confirming, setConfirming] = useState(null);
+
+  const species = character && speciesSheet(character);
+  const backgroundFeat = character && BACKGROUNDS[character.background]?.feat;
+  const repeatedFeat =
+    species?.feat && species.feat === backgroundFeat && !REPEATABLE_FEATS.includes(species.feat);
 
   const isUpdate = name.trim() !== "" && Boolean(findByName(saved, name));
 
@@ -98,10 +132,30 @@ export default function CharacterPanel({
     <section className={`${panelCls} mt-4`}>
       <h2 className={headingCls}>Your character</h2>
 
-      {character && <LevelOneLine character={character} final={final} />}
+      {character && (
+        <div className="mt-3">
+          <SpeciesPicker
+            value={speciesPick}
+            onChange={onSpeciesChange}
+            fieldCls={fieldCls}
+            chipCls={chipCls}
+          />
+          {species?.option && !species.choice && (
+            <p className="mt-2 text-xs text-muted">
+              You still have a choice to make for this species.
+            </p>
+          )}
+          {repeatedFeat && (
+            <p className="mt-2 text-xs text-muted">
+              Your background already gives you {species.feat}. Pick a different feat.
+            </p>
+          )}
+          <SheetPreview character={character} final={final} species={species} />
+        </div>
+      )}
 
       {character ? (
-        <form onSubmit={save} className="mt-3 flex flex-wrap items-center gap-2">
+        <form onSubmit={save} className="mt-4 flex flex-wrap items-center gap-2">
           <input
             value={name}
             onChange={(e) => {
@@ -149,7 +203,7 @@ export default function CharacterPanel({
                 <div className="min-w-0 flex-1 basis-48">
                   <div className="font-medium text-ink-strong [overflow-wrap:anywhere]">{c.name}</div>
                   <div className="text-xs text-muted">
-                    {[c.className, c.subclass, c.background].filter(Boolean).join(" · ")}
+                    {[c.species, c.className, c.subclass, c.background].filter(Boolean).join(" · ")}
                   </div>
                 </div>
                 <div className="flex gap-2 text-sm">

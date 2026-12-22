@@ -2,18 +2,20 @@ import React from "react";
 import BackButton from "../components/BackButton.jsx";
 import { BACKGROUNDS } from "../data_backgrounds.js";
 import { CLASS_DATA } from "../data_classes.js";
+import { SPECIES } from "../data_species.js";
 import { ThemeToggle } from "../theme.jsx";
 
 const POLICY_URL = "https://company.wizards.com/en/legal/fancontentpolicy";
 
 /* Books the app draws on: the Player's Handbook, then every `source`
-   named in the class and background data, so new books list themselves. */
+   named in the class, background and species data, so new books list themselves. */
 const BOOKS = [
   "Player's Handbook (2024)",
   ...new Set(
     [
       ...CLASS_DATA.flatMap((c) => [c.source, ...c.subclasses.map((s) => s.source)]),
       ...Object.values(BACKGROUNDS).map((b) => b.source),
+      ...SPECIES.map((s) => s.source),
     ].filter(Boolean)
   ),
 ];
@@ -56,8 +58,8 @@ export default function LegalPage() {
         <section className="space-y-2">
           <h2 className="font-display text-xl text-accent">Sources</h2>
           <p>
-            A free fan tool for the D&amp;D 2024 rules (5.5e). Class, subclass and
-            background options are drawn from:
+            A free fan tool for the D&amp;D 2024 rules (5.5e). Class, subclass,
+            background and species options are drawn from:
           </p>
           <ul className="list-disc pl-6 space-y-1">
             {BOOKS.map((book) => (
@@ -65,7 +67,7 @@ export default function LegalPage() {
             ))}
           </ul>
           <p className="text-muted">
-            The app lists names and ability choices only. Descriptions and notes
+            The app lists names, choices and a few numbers. Descriptions and notes
             are our own short summaries, not text from the books.
           </p>
         </section>

@@ -2,9 +2,10 @@
    Each one stores the choices made on the page, not the results, so opening
    it puts the calculator back the way it was:
    { id, name, savedAt, mode, rolls, breakdowns, background, bgMode, choices,
-     className, subclass, style } */
+     className, subclass, style, species, speciesOption, size } */
 import { BACKGROUNDS } from "../data_backgrounds.js";
 import { findClass } from "../data_classes.js";
+import { findSpecies, findSpeciesOption, resolveSize } from "../data_species.js";
 import { STAT_KEYS } from "./ability_rules.js";
 
 const STORAGE_KEY = "dnd_characters";
@@ -23,6 +24,7 @@ function clean(entry) {
   const background = known ? entry.background : null;
   const allowed = BACKGROUNDS[background]?.abilities || STAT_KEYS;
   const choices = Array.isArray(entry.choices) ? entry.choices : [];
+  const species = findSpecies(entry.species); // Null in characters saved before species.
   const breakdowns = Array.isArray(entry.breakdowns) ? entry.breakdowns : NO_BREAKDOWNS;
   return {
     id: String(entry.id),
@@ -37,6 +39,9 @@ function clean(entry) {
     className: cls.name,
     subclass: cls.subclasses.some((s) => s.name === entry.subclass) ? entry.subclass : "",
     style: entry.style || null,
+    species: species?.name || "",
+    speciesOption: findSpeciesOption(species, entry.speciesOption)?.name || "",
+    size: resolveSize(species, entry.size) || "",
   };
 }
 
