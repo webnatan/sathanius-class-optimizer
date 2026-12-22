@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -26,10 +26,18 @@
 
     <!-- Theme Color for Browser UI -->
     <meta name="theme-color" content="#1C1423" />
-    <script type="module" crossorigin src="/sathanius-class-optimizer/assets/index-YPlR5uwR.js"></script>
-    <link rel="stylesheet" crossorigin href="/sathanius-class-optimizer/assets/index-BAERfQF-.css">
+
+    <!-- Apply a saved light theme before the first paint (see src/theme.jsx) -->
+    <script>
+      try {
+        if (localStorage.getItem("dnd_theme") === "light")
+          document.documentElement.classList.remove("dark");
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/sathanius-class-optimizer/assets/index-CoK8-B0v.js"></script>
+    <link rel="stylesheet" crossorigin href="/sathanius-class-optimizer/assets/index-B8aWZVU-.css">
   </head>
-  <body class="bg-[#0f0c12] min-h-screen">
+  <body class="bg-page min-h-screen">
     <div id="root"></div>
   </body>
 </html>
