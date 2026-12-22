@@ -21,6 +21,9 @@ export const STYLE_NOTES = {
 /* Source for subclasses from Forgotten Realms: Heroes of Faerûn. */
 const HEROES_OF_FAERUN = "Forgotten Realms: Heroes of Faerûn";
 
+/* Source for subclasses from Ravenloft: The Horrors Within. */
+const RAVENLOFT = "Ravenloft: The Horrors Within";
+
 /* Source for subclasses from D&D: World of Warcraft (it adds no backgrounds). */
 const WORLD_OF_WARCRAFT = "D&D: World of Warcraft";
 
@@ -43,6 +46,11 @@ export const CLASS_DATA = [
         note: "Magic weapon attacks use Intelligence instead of Strength or Dexterity, so the Artificer priorities still apply.",
       },
       { name: "Cartographer" },
+      {
+        name: "Reanimator",
+        source: RAVENLOFT,
+        note: "The companion's AC, attacks and damage use Intelligence, so the Artificer priorities still apply.",
+      },
     ],
   },
   {
@@ -83,6 +91,11 @@ export const CLASS_DATA = [
         },
         note: "Armored front-liner with weapon attacks: Dexterity and Constitution matter more.",
       },
+      {
+        name: "College of Spirits",
+        source: RAVENLOFT,
+        note: "Spirit effects and their save DC use Charisma, so the Bard priorities still apply.",
+      },
     ],
   },
   {
@@ -105,6 +118,11 @@ export const CLASS_DATA = [
           Dexterity: { STR: 0, DEX: 3 },
         },
         note: "Weapon-focused front-liner: Strength and Constitution matter more.",
+      },
+      {
+        name: "Grave Domain",
+        source: RAVENLOFT,
+        note: "Its protective reaction scales with Wisdom, so the Cleric priorities still apply.",
       },
       {
         name: "Discipline Domain",
@@ -239,6 +257,12 @@ export const CLASS_DATA = [
         note: "Healing and stunning features scale with Wisdom.",
       },
       {
+        name: "Hollow Warden",
+        source: RAVENLOFT,
+        weights: { WIS: 5 },
+        note: "Its fear aura, healing and Constitution saves scale with Wisdom.",
+      },
+      {
         name: "Demon Hunter",
         source: WORLD_OF_WARCRAFT,
         weights: { WIS: 5 },
@@ -265,6 +289,11 @@ export const CLASS_DATA = [
       { name: "Soulknife" },
       { name: "Thief" },
       {
+        name: "Phantom",
+        source: RAVENLOFT,
+        note: "Dexterity sets how often you can deal its extra damage, so the Rogue priorities still apply.",
+      },
+      {
         name: "Swashbuckler",
         source: WORLD_OF_WARCRAFT,
         weights: { CON: 3, INT: 1, CHA: 2 },
@@ -281,6 +310,11 @@ export const CLASS_DATA = [
       { name: "Draconic Sorcery" },
       { name: "Spellfire Sorcery", source: HEROES_OF_FAERUN },
       { name: "Wild Magic Sorcery" },
+      {
+        name: "Shadow Sorcery",
+        source: RAVENLOFT,
+        note: "Surviving at 0 Hit Points uses a Charisma save, so the Sorcerer priorities still apply.",
+      },
     ],
   },
   {
@@ -291,6 +325,11 @@ export const CLASS_DATA = [
       { name: "Celestial Patron" },
       { name: "Fiend Patron" },
       { name: "Great Old One Patron" },
+      {
+        name: "Undead Patron",
+        source: RAVENLOFT,
+        note: "Charisma sets how often you can use Form of Dread and how hard its fear is to resist, so the Warlock priorities still apply.",
+      },
     ],
   },
   {

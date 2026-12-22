@@ -698,5 +698,61 @@ export const BACKGROUNDS = {
     "feat": "Zhentarim Ruffian",
     "description": "Muscle for the Black Network.",
     "source": "Forgotten Realms: Heroes of Faerûn"
+  },
+  "Haunted One": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "WIS"
+    ],
+    "skills": [
+      "Arcana",
+      "Survival"
+    ],
+    "feat": "Survivor or a Dark Gift",
+    "description": "Marked by a past that won't let go.",
+    "source": "Ravenloft: The Horrors Within"
+  },
+  "Investigator": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Investigation"
+    ],
+    "feat": "Sharp Eye or a Dark Gift",
+    "description": "Driven to uncover hidden truths.",
+    "source": "Ravenloft: The Horrors Within"
+  },
+  "Mist Wanderer": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Stealth",
+      "Survival"
+    ],
+    "feat": "Dark Gift (your choice)",
+    "description": "Lost traveler between the Domains of Dread.",
+    "source": "Ravenloft: The Horrors Within"
+  },
+  "Spirit Medium": {
+    "abilities": [
+      "CON",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Religion"
+    ],
+    "feat": "Dark Gift (your choice)",
+    "description": "Conduit for the spirits of the dead.",
+    "source": "Ravenloft: The Horrors Within"
   }
 };
