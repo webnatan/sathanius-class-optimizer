@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import AbilitySelector from "./components/AbilitySelector.jsx";
+import CharacterPanel from "./components/CharacterPanel.jsx";
 import FanContentNotice from "./components/FanContentNotice.jsx";
+import PrintSummary from "./components/PrintSummary.jsx";
 import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
 import { ThemeToggle } from "./theme.jsx";
 import { BACKGROUNDS } from "./data_backgrounds.js";
@@ -15,6 +17,7 @@ import {
   resolveStyle,
 } from "./data_classes.js";
 import { STAT_KEYS, STAT_LABELS, getStandardArray } from "./utils/ability_rules.js";
+import { CUSTOM_BACKGROUND } from "./utils/characters.js";
 import {
   SCORE_CAP,
   applyBonuses,
@@ -30,9 +33,6 @@ const BACKGROUND_GROUPS = Object.entries(BACKGROUNDS).reduce((groups, [name, bg]
   (groups[book] ||= []).push(name);
   return groups;
 }, {});
-
-/* Option in the Background list that allows any ability for the bonuses. */
-const CUSTOM_BACKGROUND = "Custom";
 
 /* Valid range for a single base ability score entered by hand. */
 const MIN_SCORE = 1;
@@ -84,6 +84,7 @@ export default function BackgroundOptimizer() {
   // Chosen weapon focus (Strength/Dexterity) per class name.
   const [styles, setStyles] = useState({});
   const [hoverIndex, setHoverIndex] = useState(null);
+  const [characterName, setCharacterName] = useState("");
 
   // Scores (and dice) last seen on the Auto Roll tab, so leaving the tab by
   // mistake doesn't lose them. Empty until the first roll.
@@ -223,6 +224,44 @@ export default function BackgroundOptimizer() {
   // No class can be picked until all six scores are in.
   const classesLocked = !compute.results;
 
+  // The finished character, or null until a class is picked and the scores are in.
+  const selectedResult = selectedClass
+    ? compute.results?.find((x) => x.className === selectedClass)
+    : null;
+  const character = selectedResult
+    ? {
+        mode,
+        rolls,
+        breakdowns,
+        background,
+        bgMode,
+        choices,
+        className: selectedClass,
+        subclass: subclasses[selectedClass] || "",
+        style:
+          availableStyles(selectedClass, subclasses[selectedClass]).length > 0
+            ? resolveStyle(selectedClass, subclasses[selectedClass], styles[selectedClass])
+            : null,
+      }
+    : null;
+
+  const finalScores = character ? applyBonuses(selectedResult.assign, bonuses) : null;
+
+  // Puts a saved character back into the calculator.
+  const openCharacter = (c) => {
+    if (mode === "auto") setAutoMemory({ rolls, breakdowns });
+    setMode(c.mode);
+    setRolls(c.rolls);
+    setBreakdowns(c.breakdowns);
+    setBackground(c.background);
+    setBgMode(c.bgMode);
+    setChoices(c.choices);
+    setSelectedClass(c.className);
+    setSubclasses((prev) => ({ ...prev, [c.className]: c.subclass }));
+    setStyles((prev) => ({ ...prev, [c.className]: c.style }));
+    setCharacterName(c.name);
+  };
+
   // Shared class names (colors come from theme tokens, see src/index.css).
   const panelCls = "min-w-0 p-3 sm:p-4 rounded-xl bg-panel/80 border border-line flex flex-col";
   const headingCls = "font-display text-xl font-semibold text-accent";
@@ -349,7 +388,9 @@ export default function BackgroundOptimizer() {
   };
 
   return (
-    <div className="app-bg min-h-screen flex items-start justify-center p-3 sm:p-8 text-ink">
+    <>
+    {/* On paper, a finished character prints as its summary instead of this page. */}
+    <div className={`app-bg min-h-screen flex items-start justify-center p-3 sm:p-8 text-ink ${character ? "print:hidden" : ""}`}>
       <div className="w-full max-w-6xl p-4 sm:p-6 rounded-2xl border border-line bg-surface/90 shadow-[0_0_0_1px_rgba(212,180,131,0.12)_inset] backdrop-blur-[1px]">
         {/* The theme switch has its own row, so the title can use the full width. */}
         <div className="flex items-center justify-between gap-4">
@@ -711,8 +752,30 @@ export default function BackgroundOptimizer() {
           </div>
         </div>
 
+        <CharacterPanel
+          character={character}
+          final={finalScores}
+          name={characterName}
+          onNameChange={setCharacterName}
+          onOpen={openCharacter}
+          missingBonuses={Boolean(background) && openSlot >= 0}
+          panelCls={panelCls}
+          headingCls={headingCls}
+          actionBtn={actionBtn}
+          fieldCls={fieldCls}
+        />
+
         <FanContentNotice className="mt-8 border-t border-line pt-6 text-center text-xs text-muted" />
       </div>
     </div>
+    {character && (
+      <PrintSummary
+        name={characterName.trim()}
+        character={character}
+        base={selectedResult.assign}
+        final={finalScores}
+      />
+    )}
+    </>
   );
 }

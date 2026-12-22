@@ -10,6 +10,9 @@
    The first style listed is the default. A subclass's `styles` replace the
    class's. Order applied: class weights, then subclass, then style.
 
+   `hitDie` and `saves` (saving throw proficiencies) give the level 1 numbers
+   in src/utils/level_one.js.
+
    `source` names the book for classes and subclasses outside the 2024
    Player's Handbook. */
 
@@ -34,6 +37,8 @@ export const CLASS_DATA = [
   {
     // Intelligence caster in light/medium armor; CON and INT saves.
     name: "Artificer",
+    hitDie: 8,
+    saves: ["CON", "INT"],
     source: "Eberron: Forge of the Artificer",
     weights: { STR: 0, DEX: 3, CON: 3, INT: 6, WIS: 1, CHA: 0 },
     subclasses: [
@@ -58,6 +63,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Barbarian",
+    hitDie: 12,
+    saves: ["STR", "CON"],
     weights: { STR: 5, DEX: 2, CON: 4, INT: 0, WIS: 1, CHA: 0 },
     subclasses: [
       { name: "Path of the Berserker" },
@@ -75,6 +82,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Bard",
+    hitDie: 8,
+    saves: ["DEX", "CHA"],
     weights: { STR: 0, DEX: 2, CON: 2, INT: 1, WIS: 1, CHA: 5 },
     subclasses: [
       {
@@ -103,6 +112,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Cleric",
+    hitDie: 8,
+    saves: ["WIS", "CHA"],
     weights: { STR: 1, DEX: 1, CON: 3, INT: 0, WIS: 5, CHA: 2 },
     subclasses: [
       { name: "Knowledge Domain", source: HEROES_OF_FAERUN },
@@ -146,6 +157,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Druid",
+    hitDie: 8,
+    saves: ["INT", "WIS"],
     weights: { STR: 0, DEX: 2, CON: 3, INT: 1, WIS: 5, CHA: 1 },
     subclasses: [
       { name: "Circle of the Land" },
@@ -160,6 +173,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Fighter",
+    hitDie: 10,
+    saves: ["STR", "CON"],
     weights: { STR: 4, DEX: 3, CON: 4, INT: 1, WIS: 1, CHA: 0 },
     styles: {
       Strength: { STR: 5, DEX: 1 },
@@ -197,6 +212,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Monk",
+    hitDie: 8,
+    saves: ["STR", "DEX"],
     weights: { STR: 1, DEX: 5, CON: 3, INT: 1, WIS: 4, CHA: 0 },
     subclasses: [
       { name: "Warrior of Mercy" },
@@ -217,6 +234,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Paladin",
+    hitDie: 10,
+    saves: ["WIS", "CHA"],
     weights: { STR: 4, DEX: 0, CON: 3, INT: 0, WIS: 1, CHA: 5 },
     styles: {
       Strength: { STR: 4, DEX: 0 },
@@ -250,6 +269,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Ranger",
+    hitDie: 10,
+    saves: ["STR", "DEX"],
     weights: { STR: 2, DEX: 5, CON: 3, INT: 1, WIS: 4, CHA: 0 },
     styles: {
       Dexterity: { STR: 0, DEX: 5 },
@@ -294,6 +315,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Rogue",
+    hitDie: 8,
+    saves: ["DEX", "INT"],
     weights: { STR: 0, DEX: 6, CON: 2, INT: 2, WIS: 1, CHA: 1 },
     subclasses: [
       {
@@ -325,6 +348,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Sorcerer",
+    hitDie: 6,
+    saves: ["CON", "CHA"],
     weights: { STR: 0, DEX: 1, CON: 3, INT: 0, WIS: 0, CHA: 6 },
     subclasses: [
       { name: "Aberrant Sorcery" },
@@ -341,6 +366,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Warlock",
+    hitDie: 8,
+    saves: ["WIS", "CHA"],
     weights: { STR: 0, DEX: 1, CON: 3, INT: 0, WIS: 0, CHA: 6 },
     subclasses: [
       { name: "Archfey Patron" },
@@ -361,6 +388,8 @@ export const CLASS_DATA = [
   },
   {
     name: "Wizard",
+    hitDie: 6,
+    saves: ["INT", "WIS"],
     weights: { STR: 0, DEX: 2, CON: 3, INT: 6, WIS: 1, CHA: 0 },
     subclasses: [
       { name: "Abjurer" },

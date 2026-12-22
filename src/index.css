@@ -78,3 +78,18 @@ body {
     radial-gradient(1200px 700px at 50% 90%, rgba(255, 210, 150, 0.05), transparent 60%),
     linear-gradient(180deg, #1c1423 0%, #0d0a0f 100%);
 }
+
+/* Printing: white paper in both themes. */
+@media print {
+  @page { margin: 18mm; }
+  :root,
+  .dark {
+    color-scheme: light;
+  }
+  html,
+  body,
+  #root {
+    height: auto;
+    background: #fff !important; /* over the page color set on <body> */
+  }
+}
