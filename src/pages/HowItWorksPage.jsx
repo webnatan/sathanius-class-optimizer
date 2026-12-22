@@ -3,7 +3,9 @@ import { Link } from "react-router-dom";
 import BackButton from "../components/BackButton.jsx";
 import FanContentNotice from "../components/FanContentNotice.jsx";
 import { CLASS_DATA, effectiveWeights, resolveStyle } from "../data_classes.js";
+import { BACKGROUNDS } from "../data_backgrounds.js";
 import { ThemeToggle } from "../theme.jsx";
+import { signed } from "../utils/level_one.js";
 import {
   STAT_KEYS,
   STAT_LABELS,
@@ -14,7 +16,9 @@ import {
   SCORE_CAP,
   applyBonuses,
   bestAssignment,
+  modifier,
   permutations,
+  suggestBonuses,
   toAssignment,
   weightedTotal,
 } from "../utils/optimizer.js";
@@ -26,6 +30,23 @@ import {
 const STANDARD = getStandardArray();
 const STANDARD_ORDERS = permutations(STANDARD);
 const CLASSES = [...CLASS_DATA].sort((a, b) => a.name.localeCompare(b.name));
+/* The bonus suggestion for a Wizard (Sage) with the Standard Array, next to the
+   same two bonuses the other way around. */
+const BONUS_EXAMPLE = (() => {
+  const weights = effectiveWeights("Wizard");
+  const { choices, final } = suggestBonuses(
+    STANDARD_ORDERS, weights, [2, 1], BACKGROUNDS.Sage.abilities
+  );
+  const [two, one] = choices;
+  const base = bestAssignment(STANDARD_ORDERS, weights).assign;
+  const swapped = applyBonuses(base, { [one]: 2, [two]: 1 });
+  const show = (scores, s) => `${scores[s]} ${STAT_LABELS[s]} (${signed(modifier(scores[s]))})`;
+  return {
+    suggested: `+2 ${STAT_LABELS[two]} and +1 ${STAT_LABELS[one]}`,
+    suggestedScores: `${show(final, one)} and ${show(final, two)}`,
+    swappedScores: `${show(swapped, one)} and ${show(swapped, two)}`,
+  };
+})();
 const MAX_WEIGHT = Math.max(
   ...CLASSES.flatMap((c) => Object.values(effectiveWeights(c.name)))
 );
@@ -520,6 +541,16 @@ export default function HowItWorksPage() {
             limit above, doesn't move them around.
           </p>
           <p>
+            Once you pick a class, the calculator also suggests where to put the
+            bonuses. It tries every choice your background allows, and here it
+            looks at modifiers first, because they're what you add to your rolls.
+            For a Wizard with the Standard Array and the Sage background, it
+            suggests {BONUS_EXAMPLE.suggested}. That gives{" "}
+            {BONUS_EXAMPLE.suggestedScores}. The other way around, it would be{" "}
+            {BONUS_EXAMPLE.swappedScores}. It's only a suggestion: nothing changes
+            unless you use it.
+          </p>
+          <p>
             Sometimes several orders share the top total. The calculator then keeps
             the first one it found, which depends on the order you entered your
             scores. A Sorcerer has a weight of 0 for Strength, Intelligence and
@@ -538,9 +569,9 @@ export default function HowItWorksPage() {
               bigger weights, so a higher total doesn't mean a better fit.
             </li>
             <li>
-              <strong className="text-ink-strong">It doesn't look at modifiers.</strong>{" "}
+              <strong className="text-ink-strong">It doesn't order scores by modifier.</strong>{" "}
               A 14 and a 15 both give +2, but the calculator counts the extra point
-              anyway.
+              anyway. Only the suggestion for background bonuses looks at modifiers.
             </li>
             <li>
               <strong className="text-ink-strong">It doesn't look past character creation.</strong>{" "}

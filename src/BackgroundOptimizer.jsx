@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import AbilitySelector from "./components/AbilitySelector.jsx";
+import BonusSuggestion from "./components/BonusSuggestion.jsx";
 import CharacterPanel from "./components/CharacterPanel.jsx";
 import FanContentNotice from "./components/FanContentNotice.jsx";
 import PrintSummary from "./components/PrintSummary.jsx";
@@ -24,6 +25,7 @@ import {
   bestAssignment,
   modifier,
   permutations,
+  suggestBonuses,
 } from "./utils/optimizer.js";
 
 /* Backgrounds grouped by book for the dropdown, Player's Handbook first. */
@@ -118,8 +120,9 @@ export default function BackgroundOptimizer() {
   // `choices` holds one slot per bonus: in +2/+1 mode slot 0 is the +2 and
   // slot 1 the +1. Removing a pick empties its slot (null) instead of
   // shifting the others, so the remaining pick keeps its bonus.
-  const slotCount = bgMode === "+2/+1" ? 2 : 3;
-  const slotBonus = (i) => (bgMode === "+2/+1" ? (i === 0 ? 2 : 1) : 1);
+  const slots = bgMode === "+2/+1" ? [2, 1] : [1, 1, 1];
+  const slotCount = slots.length;
+  const slotBonus = (i) => slots[i];
   const bonusFor = (s) => {
     const i = choices.indexOf(s);
     return i < 0 ? 0 : slotBonus(i);
@@ -174,8 +177,22 @@ export default function BackgroundOptimizer() {
     });
 
     results.sort((a, b) => a.className.localeCompare(b.className));
-    return { results };
+    return { orders, results };
   }, [rolls, background, bgMode, choices, subclasses, styles]);
+
+  // Suggested places for the bonuses, for the selected class. Only shown;
+  // the player decides whether to use it.
+  const suggestion = useMemo(() => {
+    if (!background || !selectedClass || !compute.orders) return null;
+    const weights = effectiveWeights(
+      selectedClass,
+      subclasses[selectedClass],
+      styles[selectedClass]
+    );
+    return suggestBonuses(compute.orders, weights, slots, allowed);
+  }, [rolls, background, bgMode, selectedClass, subclasses, styles]);
+  const suggestionInUse =
+    suggestion?.choices.every((s, i) => bonusFor(s) === slotBonus(i)) ?? false;
 
   const updateRoll = (i, val) => {
     // Keep the raw text; compute() validates it. Typing over a rolled value
@@ -638,6 +655,15 @@ export default function BackgroundOptimizer() {
                         Swap +2 and +1
                       </button>
                     )}
+
+                    <BonusSuggestion
+                      suggestion={suggestion}
+                      slots={slots}
+                      inUse={suggestionInUse}
+                      forName={subclasses[selectedClass] || selectedClass}
+                      onUse={() => setChoices(suggestion.choices)}
+                      actionBtn={actionBtn}
+                    />
                   </div>
                 )}
               </div>

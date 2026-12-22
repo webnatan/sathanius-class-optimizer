@@ -53,3 +53,36 @@ export function bestAssignment(orders, weights, bonuses) {
   }
   return best;
 }
+
+/* Every way to fill the bonus slots from the allowed abilities, one ability per
+   slot. `slots` is [2, 1] or [1, 1, 1]; equal slots are only tried in one order. */
+function bonusPicks(slots, allowed, picked = []) {
+  const i = picked.length;
+  if (i === slots.length) return [picked];
+  const sameAsLast = i > 0 && slots[i] === slots[i - 1];
+  const from = sameAsLast ? allowed.indexOf(picked[i - 1]) + 1 : 0;
+  return allowed
+    .slice(from)
+    .filter((s) => !picked.includes(s))
+    .flatMap((s) => bonusPicks(slots, allowed, [...picked, s]));
+}
+
+/* Suggests which abilities get a background's bonuses. Modifiers come first,
+   since they're what counts in play: the pick with the highest sum of
+   modifier times weight wins, then the highest weighted total.
+   Returns { choices, final }: the ability for each slot, and the scores after
+   the bonuses. */
+export function suggestBonuses(orders, weights, slots, allowed) {
+  let best = null;
+  for (const choices of bonusPicks(slots, allowed)) {
+    const bonuses = Object.fromEntries(choices.map((s, i) => [s, slots[i]]));
+    const { assign, score } = bestAssignment(orders, weights, bonuses);
+    const final = applyBonuses(assign, bonuses);
+    const modifiers = Object.fromEntries(STAT_KEYS.map((s) => [s, modifier(final[s])]));
+    const value = weightedTotal(modifiers, weights);
+    if (!best || value > best.value || (value === best.value && score > best.score)) {
+      best = { choices, final, value, score };
+    }
+  }
+  return best && { choices: best.choices, final: best.final };
+}
