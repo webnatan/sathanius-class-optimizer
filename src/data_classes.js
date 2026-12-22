@@ -24,6 +24,9 @@ const HEROES_OF_FAERUN = "Forgotten Realms: Heroes of Faerûn";
 /* Source for subclasses from Ravenloft: The Horrors Within. */
 const RAVENLOFT = "Ravenloft: The Horrors Within";
 
+/* Source for subclasses from Arcana Unleashed. */
+const ARCANA_UNLEASHED = "Arcana Unleashed";
+
 /* Source for subclasses from D&D: World of Warcraft (it adds no backgrounds). */
 const WORLD_OF_WARCRAFT = "D&D: World of Warcraft";
 
@@ -125,6 +128,11 @@ export const CLASS_DATA = [
         note: "Its protective reaction scales with Wisdom, so the Cleric priorities still apply.",
       },
       {
+        name: "Arcana Domain",
+        source: ARCANA_UNLEASHED,
+        note: "Adds Wizard spells to your Cleric magic, so the Cleric priorities still apply.",
+      },
+      {
         name: "Discipline Domain",
         source: WORLD_OF_WARCRAFT,
         note: "Attacks, healing and barriers all use Wisdom, so the Cleric priorities still apply.",
@@ -176,6 +184,15 @@ export const CLASS_DATA = [
         weights: { INT: 3 },
         note: "Psionic powers use Intelligence.",
       },
+      {
+        name: "Arcane Archer",
+        source: ARCANA_UNLEASHED,
+        weights: { INT: 3 },
+        styles: {
+          Dexterity: { STR: 0, DEX: 5 },
+        },
+        note: "Arcane Shot works only with ranged weapons, and Intelligence sets its uses and save DC: Dexterity comes first and Intelligence matters more.",
+      },
     ],
   },
   {
@@ -186,6 +203,11 @@ export const CLASS_DATA = [
       { name: "Warrior of Shadow" },
       { name: "Warrior of the Elements" },
       { name: "Warrior of the Open Hand" },
+      {
+        name: "Warrior of the Mystic Arts",
+        source: ARCANA_UNLEASHED,
+        note: "Casts Sorcerer spells with Wisdom, so the Monk priorities still apply.",
+      },
       {
         name: "Warrior of Mystic Brews",
         source: WORLD_OF_WARCRAFT,
@@ -330,6 +352,11 @@ export const CLASS_DATA = [
         source: RAVENLOFT,
         note: "Charisma sets how often you can use Form of Dread and how hard its fear is to resist, so the Warlock priorities still apply.",
       },
+      {
+        name: "Vestige Patron",
+        source: ARCANA_UNLEASHED,
+        note: "Your companion's Armor Class, attacks and damage scale with Charisma, so the Warlock priorities still apply.",
+      },
     ],
   },
   {
@@ -346,6 +373,26 @@ export const CLASS_DATA = [
       { name: "Diviner" },
       { name: "Evoker" },
       { name: "Illusionist" },
+      {
+        name: "Conjurer",
+        source: ARCANA_UNLEASHED,
+        note: "Intelligence sets how often you can teleport, so the Wizard priorities still apply.",
+      },
+      {
+        name: "Enchanter",
+        source: ARCANA_UNLEASHED,
+        note: "Adds Intelligence to a social skill and uses it to charm others, so the Wizard priorities still apply.",
+      },
+      {
+        name: "Necromancer",
+        source: ARCANA_UNLEASHED,
+        note: "Your undead gain Hit Points and damage from Intelligence, so the Wizard priorities still apply.",
+      },
+      {
+        name: "Transmuter",
+        source: ARCANA_UNLEASHED,
+        note: "Intelligence sets how often you can boost Transmutation spells, so the Wizard priorities still apply.",
+      },
     ],
   },
 ];

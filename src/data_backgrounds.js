@@ -754,5 +754,145 @@ export const BACKGROUNDS = {
     "feat": "Dark Gift (your choice)",
     "description": "Conduit for the spirits of the dead.",
     "source": "Ravenloft: The Horrors Within"
+  },
+  "Agent of the Ninth Quill": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "INT"
+    ],
+    "skills": [
+      "Arcana",
+      "Sleight of Hand"
+    ],
+    "feat": "Arcane Infiltrator",
+    "description": "Thief and spy who steals magical secrets.",
+    "source": "Arcana Unleashed"
+  },
+  "Bejeweled Conclave Spy": {
+    "abilities": [
+      "CHA",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Deception",
+      "Perception"
+    ],
+    "feat": "Arcane Eloquence",
+    "description": "Charming courtier with a talent for secrets.",
+    "source": "Arcana Unleashed"
+  },
+  "Cosmic Dawn Experiment": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "STR"
+    ],
+    "skills": [
+      "Athletics",
+      "Survival"
+    ],
+    "feat": "Transmuted Anatomy",
+    "description": "Body reshaped by transmutation magic.",
+    "source": "Arcana Unleashed"
+  },
+  "Covenant of the Grave Recruit": {
+    "abilities": [
+      "INT",
+      "STR",
+      "WIS"
+    ],
+    "skills": [
+      "History",
+      "Medicine"
+    ],
+    "feat": "Arcane Undertaker",
+    "description": "Scholar of death and what comes after.",
+    "source": "Arcana Unleashed"
+  },
+  "Crucible Storm Chaser": {
+    "abilities": [
+      "CON",
+      "INT",
+      "STR"
+    ],
+    "skills": [
+      "Athletics",
+      "Nature"
+    ],
+    "feat": "Arcane Overload",
+    "description": "Thrill-seeker who studies disasters up close.",
+    "source": "Arcana Unleashed"
+  },
+  "Familiar Trainer": {
+    "abilities": [
+      "CON",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "Animal Handling",
+      "Arcana"
+    ],
+    "feat": "Familiar Friend",
+    "description": "Raised alongside a magical companion.",
+    "source": "Arcana Unleashed"
+  },
+  "Horizon Weaver Initiate": {
+    "abilities": [
+      "CON",
+      "DEX",
+      "WIS"
+    ],
+    "skills": [
+      "Acrobatics",
+      "Survival"
+    ],
+    "feat": "Portal Jumper",
+    "description": "Restless traveler trained in teleportation.",
+    "source": "Arcana Unleashed"
+  },
+  "Phantasmic Circus Trouper": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "DEX"
+    ],
+    "skills": [
+      "Deception",
+      "Performance"
+    ],
+    "feat": "Arcane Artist",
+    "description": "Performer from a circus of illusions.",
+    "source": "Arcana Unleashed"
+  },
+  "Seer Apprentice": {
+    "abilities": [
+      "CHA",
+      "INT",
+      "WIS"
+    ],
+    "skills": [
+      "History",
+      "Insight"
+    ],
+    "feat": "Arcane Omens",
+    "description": "Student of omens in sea and sky.",
+    "source": "Arcana Unleashed"
+  },
+  "Ward of the Sheltering Hands": {
+    "abilities": [
+      "CHA",
+      "CON",
+      "WIS"
+    ],
+    "skills": [
+      "Insight",
+      "Medicine"
+    ],
+    "feat": "Arcane Safeguard",
+    "description": "Once rescued, now a protector of others.",
+    "source": "Arcana Unleashed"
   }
 };
