@@ -1,4 +1,12 @@
 export const STAT_KEYS = ["STR","DEX","CON","INT","WIS","CHA"];
+export const STAT_LABELS = {
+  STR: "Strength",
+  DEX: "Dexterity",
+  CON: "Constitution",
+  INT: "Intelligence",
+  WIS: "Wisdom",
+  CHA: "Charisma",
+};
 
 export function getStandardArray() { return [15,14,13,12,10,8]; }
 export function pointBuyCostForScore(score) {

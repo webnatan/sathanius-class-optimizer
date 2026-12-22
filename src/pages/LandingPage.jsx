@@ -130,6 +130,12 @@ export default function LandingPage() {
                 </StepBody>
               </li>
             </ol>
+            <Link
+              to="/how-it-works"
+              className="mt-10 ml-9 inline-block text-accent underline underline-offset-4 decoration-accent/40 hover:decoration-accent transition font-['Inter',system-ui,sans-serif]"
+            >
+              See the math behind it
+            </Link>
           </div>
         </section>
 

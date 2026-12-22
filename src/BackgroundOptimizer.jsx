@@ -14,11 +14,14 @@ import {
   findClass,
   resolveStyle,
 } from "./data_classes.js";
-import { STAT_KEYS, getStandardArray } from "./utils/ability_rules.js";
-
-/* 2024 rules: no ability score can start above 20, and a background's
-   increases can't raise a score past it. */
-const SCORE_CAP = 20;
+import { STAT_KEYS, STAT_LABELS, getStandardArray } from "./utils/ability_rules.js";
+import {
+  SCORE_CAP,
+  applyBonuses,
+  bestAssignment,
+  modifier,
+  permutations,
+} from "./utils/optimizer.js";
 
 /* Backgrounds grouped by book for the dropdown, Player's Handbook first. */
 const CORE_BOOK = "Player's Handbook";
@@ -48,16 +51,6 @@ function LockIcon({ className = "" }) {
   );
 }
 
-/* Labels */
-const STAT_LABELS = {
-  STR: "Strength",
-  DEX: "Dexterity",
-  CON: "Constitution",
-  INT: "Intelligence",
-  WIS: "Wisdom",
-  CHA: "Charisma",
-};
-
 /* Helpers */
 function roll4d6DropLowestDetailed() {
   const rolls = Array.from(
@@ -68,21 +61,6 @@ function roll4d6DropLowestDetailed() {
   const dropped = sorted[0];
   const total = sorted.slice(1).reduce((s, v) => s + v, 0);
   return { total, rolls, dropped };
-}
-
-function modifier(score) {
-  return Math.floor((score - 10) / 2);
-}
-
-function permutations(arr) {
-  if (!Array.isArray(arr)) return [];
-  if (arr.length <= 1) return [arr.slice()];
-  const res = [];
-  for (let i = 0; i < arr.length; i++) {
-    const rest = arr.slice(0, i).concat(arr.slice(i + 1));
-    for (const p of permutations(rest)) res.push([arr[i], ...p]);
-  }
-  return res;
 }
 
 export default function BackgroundOptimizer() {
@@ -166,21 +144,10 @@ export default function BackgroundOptimizer() {
 
   const swapBonuses = () => setChoices((prev) => [prev[1] || null, prev[0] || null]);
 
-  const applyBackgroundToAssign = (assignment) => {
-    const out = { ...assignment };
-    if (!background) return out;
-    const raise = (s, n) => {
-      if (s) out[s] = Math.min(SCORE_CAP, (out[s] || 0) + n);
-    };
-    if (bgMode === "+2/+1") {
-      const [a, b] = choices;
-      raise(a, 2);
-      raise(b, 1);
-    } else {
-      choices.slice(0, 3).forEach((s) => raise(s, 1));
-    }
-    return out;
-  };
+  // Bonuses by ability, e.g. { INT: 2, CON: 1 } (none without a background).
+  const bonuses = background
+    ? Object.fromEntries(choices.filter(Boolean).map((s) => [s, bonusFor(s)]))
+    : {};
 
   const compute = useMemo(() => {
     if (rolls.some((r) => String(r).trim() === "")) {
@@ -195,25 +162,14 @@ export default function BackgroundOptimizer() {
       };
     }
 
-    const perms = permutations(nums);
+    const orders = permutations(nums);
     const results = CLASS_DATA.map((cls) => {
       const weights = effectiveWeights(
         cls.name,
         subclasses[cls.name],
         styles[cls.name]
       );
-      let best = { score: -Infinity, assign: null };
-      for (const p of perms) {
-        const assign = {};
-        STAT_KEYS.forEach((s, i) => (assign[s] = p[i]));
-        const withBg = applyBackgroundToAssign(assign);
-        let sc = 0;
-        for (const s of STAT_KEYS) {
-          sc += withBg[s] * (weights[s] || 0);
-        }
-        if (sc > best.score) best = { score: sc, assign: assign };
-      }
-      return { className: cls.name, score: best.score, assign: best.assign };
+      return { className: cls.name, ...bestAssignment(orders, weights, bonuses) };
     });
 
     results.sort((a, b) => a.className.localeCompare(b.className));
@@ -268,7 +224,7 @@ export default function BackgroundOptimizer() {
   const classesLocked = !compute.results;
 
   // Shared class names (colors come from theme tokens, see src/index.css).
-  const panelCls = "p-4 rounded-xl bg-panel/80 border border-line flex flex-col";
+  const panelCls = "min-w-0 p-3 sm:p-4 rounded-xl bg-panel/80 border border-line flex flex-col";
   const headingCls = "font-display text-xl font-semibold text-accent";
   const actionBtn =
     "px-3 py-1 rounded-lg border border-line bg-field text-ink hover:border-accent/70 hover:bg-accent/10 transition";
@@ -393,38 +349,41 @@ export default function BackgroundOptimizer() {
   };
 
   return (
-    <div className="app-bg min-h-screen flex items-start justify-center p-4 sm:p-8 text-ink">
-      <div className="w-full max-w-6xl p-6 rounded-2xl border border-line bg-surface/90 shadow-[0_0_0_1px_rgba(212,180,131,0.12)_inset] backdrop-blur-[1px]">
-        <div className="flex items-start justify-between gap-4">
-          <div>
-            {!LANDING_PAGE_LOCKED && (
-              <Link
-                to="/"
-                className="text-sm text-muted hover:text-accent transition"
-              >
-                ← Back
-              </Link>
-            )}
-            <h1 className="mt-1font-display text-3xl sm:text-4xl font-semibold text-ink-strong">
-              Sathanius' Class Optimizer
-            </h1>
-            <div className="mt-2 h-px w-24 bg-gradient-to-r from-accent to-transparent" />
-            <p className="text-sm mt-3 mb-4 text-muted">
-              Use this tool to compare how your rolled stats and background
-              bonuses fit every class for early-game play, using the D&amp;D 2024
-              rules (5.5e).
-            </p>
-          </div>
-
-          <ThemeToggle />
+    <div className="app-bg min-h-screen flex items-start justify-center p-3 sm:p-8 text-ink">
+      <div className="w-full max-w-6xl p-4 sm:p-6 rounded-2xl border border-line bg-surface/90 shadow-[0_0_0_1px_rgba(212,180,131,0.12)_inset] backdrop-blur-[1px]">
+        {/* The theme switch has its own row, so the title can use the full width. */}
+        <div className="flex items-center justify-between gap-4">
+          {!LANDING_PAGE_LOCKED && (
+            <Link
+              to="/"
+              className="text-sm text-muted hover:text-accent transition"
+            >
+              ← Back
+            </Link>
+          )}
+          <ThemeToggle className="ml-auto" />
         </div>
+        <h1 className="mt-2 text-3xl sm:text-4xl font-semibold text-ink-strong">
+          Sathanius' Class Optimizer
+        </h1>
+        <div className="mt-2 h-px w-24 bg-gradient-to-r from-accent to-transparent" />
+        <p className="text-sm mt-3 mb-4 max-w-3xl text-muted">
+          Use this tool to compare how your rolled stats and background bonuses
+          fit every class for early-game play, using the D&amp;D 2024 rules (5.5e).{" "}
+          <Link
+            to="/how-it-works"
+            className="underline underline-offset-2 hover:text-accent transition"
+          >
+            How does it work?
+          </Link>
+        </p>
 
         {/* Layout:
             - mobile: 1 col
-            - tablet: 2 cols (Rules + Classes), details below spanning both
-            - desktop: 3 cols with ratios 2.2 / 1.4 / 0.9
+            - tablet (640px+): 2 cols (Rules + Classes), details below spanning both
+            - desktop (1024px+): 3 cols with ratios 2.2 / 1.4 / 0.9
         */}
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 items-stretch cols-md-weights">
+        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2.2fr_1.4fr_0.9fr] gap-4 items-stretch">
           {/* Left column: Rules / Rolls / PointBuy / Background */}
           <div className={panelCls}>
             <AbilitySelector
@@ -478,7 +437,7 @@ export default function BackgroundOptimizer() {
                       onMouseLeave={() => setHoverIndex(null)}
                     >
                       <input
-                        className={`w-20 p-2 text-center font-mono ${fieldCls}`}
+                        className={`w-full min-w-0 max-w-[5rem] p-2 text-center font-mono ${fieldCls}`}
                         value={r}
                         onChange={(e) => updateRoll(i, e.target.value)}
                         disabled={mode === "auto" || mode === "standard"}
@@ -486,7 +445,7 @@ export default function BackgroundOptimizer() {
                       />
                       {mode !== "standard" && mode !== "pointbuy" && (
                         <button
-                          className="px-2 py-1 rounded-lg border border-line bg-field text-xs text-ink hover:border-accent/70 hover:bg-accent/10 transition"
+                          className="shrink-0 px-2 py-1 rounded-lg border border-line bg-field text-xs text-ink hover:border-accent/70 hover:bg-accent/10 transition"
                           onClick={() => rerollIndex(i)}
                         >
                           Roll
@@ -688,9 +647,9 @@ export default function BackgroundOptimizer() {
 
           {/* Right column: Selected class details
               - sm: span 2 cols (below)
-              - md+: 1 col (third column)
+              - lg+: 1 col (third column)
           */}
-          <div className={`${panelCls} sm:col-span-2 md:col-span-1`}>
+          <div className={`${panelCls} sm:col-span-2 lg:col-span-1`}>
             <h2 className={headingCls}>Selected class details</h2>
             <div className="mt-3">
               {!selectedClass && (
@@ -714,11 +673,11 @@ export default function BackgroundOptimizer() {
                     (x) => x.className === selectedClass
                   );
                   if (!r) return <div className="text-sm">No data</div>;
-                  const applied = applyBackgroundToAssign(r.assign);
+                  const applied = applyBonuses(r.assign, bonuses);
                   return (
                     <div>
-                      {/* Mobile: vertical; tablet: 6 across; desktop: vertical again */}
-                      <div className="grid grid-cols-1 sm:grid-cols-6 md:grid-cols-1 gap-3">
+                      {/* Phone: 2 across; tablet: 3, then 6; desktop: vertical */}
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-1 gap-3">
                         {STAT_KEYS.map((s) => (
                           <div
                             key={s}
@@ -753,20 +712,6 @@ export default function BackgroundOptimizer() {
         </div>
 
         <FanContentNotice className="mt-8 border-t border-line pt-6 text-center text-xs text-muted" />
-
-        {/* Desktop & tablet column rules */}
-        <style>{`
-          @media (min-width: 768px) {
-            .cols-md-weights {
-              grid-template-columns: 2.2fr 1.4fr 0.9fr !important;
-            }
-          }
-          @media (min-width: 640px) and (max-width: 767px) {
-            .cols-md-weights {
-              grid-template-columns: repeat(2, 1fr);
-            }
-          }
-        `}</style>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import { BACKGROUNDS } from "../data_backgrounds.js";
 import { CLASS_DATA } from "../data_classes.js";
 import { ThemeToggle } from "../theme.jsx";
@@ -20,24 +20,11 @@ const BOOKS = [
 
 /* Full Fan Content Policy notice, linked from the footer of every page. */
 export default function LegalPage() {
-  const navigate = useNavigate();
-
-  // Return to the page the visitor came from, or to the landing page.
-  const goBack = () => {
-    if (window.history.state?.idx > 0) navigate(-1);
-    else navigate("/");
-  };
-
   return (
-    <div className="app-bg min-h-screen flex items-start justify-center p-4 sm:p-8 text-ink">
-      <article className="w-full max-w-2xl p-6 sm:p-8 rounded-2xl border border-line bg-surface/90 space-y-6">
+    <div className="app-bg min-h-screen flex items-start justify-center p-3 sm:p-8 text-ink">
+      <article className="w-full max-w-2xl p-4 sm:p-8 rounded-2xl border border-line bg-surface/90 space-y-6">
         <div className="flex items-center justify-between gap-4">
-          <button
-            onClick={goBack}
-            className="text-sm text-muted hover:text-ink transition-colors"
-          >
-            ← Back
-          </button>
+          <BackButton />
           <ThemeToggle />
         </div>
 

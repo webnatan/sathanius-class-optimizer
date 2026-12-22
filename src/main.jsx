@@ -3,6 +3,7 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import App from "./App.jsx"; // your existing optimizer UI
+import HowItWorksPage from "./pages/HowItWorksPage.jsx";
 import LandingPage from "./pages/LandingPage.jsx";
 import LegalPage from "./pages/LegalPage.jsx";
 import { LANDING_PAGE_LOCKED } from "./siteConfig.js";
@@ -49,6 +50,7 @@ function AnimatedRoutes() {
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={home} />
         <Route path="/optimizer" element={<Page><App /></Page>} />
+        <Route path="/how-it-works" element={<Page><HowItWorksPage /></Page>} />
         <Route path="/legal" element={<Page><LegalPage /></Page>} />
         {/* Unknown paths go home */}
         <Route path="*" element={home} />

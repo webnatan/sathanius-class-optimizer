@@ -3,19 +3,11 @@ import {
   computePointBuyCost,
   suggestPointBuyForClass,
   STAT_KEYS,
+  STAT_LABELS,
 } from '../utils/ability_rules.js';
 
 const STEP_BTN =
-  'w-7 h-7 rounded-lg border border-line bg-field text-ink hover:border-accent/70 hover:bg-accent/10 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-line disabled:hover:bg-field';
-
-const STAT_LABELS = {
-  STR: 'Strength',
-  DEX: 'Dexterity',
-  CON: 'Constitution',
-  INT: 'Intelligence',
-  WIS: 'Wisdom',
-  CHA: 'Charisma',
-};
+  'w-9 h-9 sm:w-7 sm:h-7 rounded-lg border border-line bg-field text-ink hover:border-accent/70 hover:bg-accent/10 transition disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:border-line disabled:hover:bg-field';
 
 const KEY_INDEX = { STR: 0, DEX: 1, CON: 2, INT: 3, WIS: 4, CHA: 5 };
 const POINTBUY_LIMIT = 27;
@@ -104,7 +96,7 @@ export default function AbilitySelector({
                 Clear
               </button>
               {selectedClass && (
-                <button onClick={applySuggestion} className={`${actionBtn} whitespace-nowrap`}>
+                <button onClick={applySuggestion} className={actionBtn}>
                   Suggest for {selectedClass}
                 </button>
               )}
@@ -115,7 +107,8 @@ export default function AbilitySelector({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 mt-3">
+          {/* Two columns only where both fit a full row; one on narrow screens. */}
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] sm:grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-2 mt-3">
             {orderedKeys.map((stat) => {
               const i = KEY_INDEX[stat];
               return (
