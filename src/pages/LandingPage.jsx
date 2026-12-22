@@ -20,7 +20,8 @@ const SATHANIUS_TITLES = [
 
 export default function LandingPage() {
   return (
-    <div className="relative min-h-screen bg-page text-ink overflow-hidden">
+    // `isolate` keeps the -z layers below in front of this element's own background.
+    <div className="relative isolate min-h-screen bg-page text-ink overflow-hidden">
       {/* --- Background layers: warm library ambience using layered gradients --- */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
         <div className="app-bg absolute inset-0" />
@@ -76,7 +77,7 @@ export default function LandingPage() {
           <div className="mx-auto max-w-5xl px-6 sm:px-8 md:px-10 lg:px-12 py-16 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
             <Feature
               title="Class Resonance Analysis"
-              body="Your strengths, inclinations, and combat temperament are weighed against every class to reveal where your spirit truly belongs."
+              body="Every class and subclass asks for something different. Choose one, and your scores settle where they serve it best. Then try another, until one feels like home."
               Icon={AbilityChartIcon}
             />
 
@@ -88,7 +89,7 @@ export default function LandingPage() {
 
             <Feature
               title="Build Suggestions"
-              body="Guidance for your early levels on feats, weapon styles, and background synergies. Think of it as gentle counsel, never a command."
+              body="Guidance for your first levels on point buy, weapon styles, and background bonuses. Think of it as gentle counsel, never a command."
               Icon={BookIcon}
             />
 
@@ -120,7 +121,7 @@ export default function LandingPage() {
               <li>
                 <StepTitle>Witness the Unveiling</StepTitle>
                 <StepBody>
-                  A class will call to you. Not as a command, but as something you recognize.
+                  Look at each class in turn and see who you could become. One of them may call to you. Not as a command, but as something you recognize.
                 </StepBody>
               </li>
               <li>
@@ -473,7 +474,10 @@ function WhisperSigils() {
           key={i}
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.05, rotate: 360 }}
-          transition={{ duration: 90, repeat: Infinity, ease: "linear", delay: p.delay }}
+          transition={{
+            rotate: { duration: 90, repeat: Infinity, ease: "linear" },
+            opacity: { duration: 3, delay: p.delay },
+          }}
           className="absolute"
           style={{ top: p.top, left: p.left }}
         >
